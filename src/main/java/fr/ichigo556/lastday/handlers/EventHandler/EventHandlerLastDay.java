@@ -21,10 +21,7 @@ public class EventHandlerLastDay {
         player.changeDimension(targetDim, new TeleporterSimple(world));
     }
 
-
     public static void register() {
         MinecraftForge.EVENT_BUS.register(new EventHandlerLastDay());
     }
-
-
 }

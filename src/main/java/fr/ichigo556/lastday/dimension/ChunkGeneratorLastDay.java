@@ -1,52 +1,85 @@
 package fr.ichigo556.lastday.dimension;
 
+import net.minecraft.entity.EnumCreatureType;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import net.minecraft.world.biome.Biome.SpawnListEntry;
 import net.minecraft.world.chunk.Chunk;
+import net.minecraft.world.gen.ChunkGeneratorOverworld;
 import net.minecraft.world.gen.IChunkGenerator;
+
+import java.util.List;
 
 public class ChunkGeneratorLastDay implements IChunkGenerator {
 
-    private final World world;
+    private final ChunkGeneratorOverworld overworldGenerator;
 
     public ChunkGeneratorLastDay(World world) {
-        this.world = world;
+        this.overworldGenerator =
+                new ChunkGeneratorOverworld(
+                        world,
+                        world.getSeed(),
+                        true,
+                        ""
+                );
     }
 
     @Override
     public Chunk generateChunk(int x, int z) {
-        Chunk chunk = new Chunk(this.world, x, z);
-        // Sans ça, le chunk reste non éclairé et les blocs sont noirs
-        chunk.generateSkylightMap();
-        return chunk;
+        return overworldGenerator.generateChunk(x, z);
     }
 
     @Override
-    public void populate(int x, int z) {}
-
-    @Override
-    public boolean generateStructures(Chunk chunkIn, int x, int z) { return false; }
-
-    @Override
-    public java.util.List<net.minecraft.world.biome.Biome.SpawnListEntry> getPossibleCreatures(
-            net.minecraft.entity.EnumCreatureType creatureType,
-            net.minecraft.util.math.BlockPos pos) {
-        return java.util.Collections.emptyList();
+    public void populate(int x, int z) {
+        overworldGenerator.populate(x, z);
     }
 
     @Override
-    public net.minecraft.util.math.BlockPos getNearestStructurePos(
-            World worldIn, String structureName,
-            net.minecraft.util.math.BlockPos position, boolean findUnexplored) {
-        return null;
+    public boolean generateStructures(Chunk chunkIn, int x, int z) {
+        return overworldGenerator.generateStructures(chunkIn, x, z);
     }
 
     @Override
-    public void recreateStructures(Chunk chunkIn, int x, int z) {}
+    public List<SpawnListEntry> getPossibleCreatures(
+            EnumCreatureType creatureType,
+            BlockPos pos) {
 
-    @Override
-    public boolean isInsideStructure(World worldIn, String structureName,
-                                     net.minecraft.util.math.BlockPos pos) {
-        return false;
+        return overworldGenerator.getPossibleCreatures(
+                creatureType,
+                pos
+        );
     }
 
+    @Override
+    public BlockPos getNearestStructurePos(
+            World worldIn,
+            String structureName,
+            BlockPos position,
+            boolean findUnexplored) {
+
+        return overworldGenerator.getNearestStructurePos(
+                worldIn,
+                structureName,
+                position,
+                findUnexplored
+        );
+    }
+
+    @Override
+    public void recreateStructures(Chunk chunkIn, int x, int z) {
+        overworldGenerator.recreateStructures(chunkIn, x, z);
+    }
+
+    @Override
+    public boolean isInsideStructure(
+            World worldIn,
+            String structureName,
+            BlockPos pos) {
+
+        return overworldGenerator.isInsideStructure(
+                worldIn,
+                structureName,
+                pos
+        );
+    }
 }
