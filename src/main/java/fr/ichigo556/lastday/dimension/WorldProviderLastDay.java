@@ -23,8 +23,50 @@ public class WorldProviderLastDay extends WorldProvider {
 
     @Override
     public void init() {
-        this.biomeProvider = new net.minecraft.world.biome.BiomeProvider(world.getWorldInfo());
+        this.biomeProvider = new net.minecraft.world.biome.BiomeProvider(world.getWorldInfo()) {
+            @Override
+            public net.minecraft.world.biome.Biome[] getBiomes(
+                    net.minecraft.world.biome.Biome[] biomes,
+                    int x, int z, int width, int length) {
+                biomes = super.getBiomes(biomes, x, z, width, length);
+                for (int i = 0; i < biomes.length; i++) {
+                    if (isSnowBiome(biomes[i])) {
+                        biomes[i] = net.minecraft.init.Biomes.PLAINS;
+                    }
+                }
+                return biomes;
+            }
+
+            @Override
+            public net.minecraft.world.biome.Biome[] getBiomesForGeneration(
+                    net.minecraft.world.biome.Biome[] biomes,
+                    int x, int z, int width, int length) {
+                biomes = super.getBiomesForGeneration(biomes, x, z, width, length);
+                for (int i = 0; i < biomes.length; i++) {
+                    if (isSnowBiome(biomes[i])) {
+                        biomes[i] = net.minecraft.init.Biomes.PLAINS;
+                    }
+                }
+                return biomes;
+            }
+        };
         this.hasSkyLight = true;
+    }
+
+    private boolean isSnowBiome(net.minecraft.world.biome.Biome biome) {
+        return biome.getEnableSnow()
+                || biome.isSnowyBiome()
+                || biome.getDefaultTemperature() < 0.15f
+                || biome == net.minecraft.init.Biomes.TAIGA
+                || biome == net.minecraft.init.Biomes.TAIGA_HILLS
+                || biome == net.minecraft.init.Biomes.COLD_TAIGA
+                || biome == net.minecraft.init.Biomes.COLD_TAIGA_HILLS
+                || biome == net.minecraft.init.Biomes.MUTATED_TAIGA
+                || biome == net.minecraft.init.Biomes.MUTATED_TAIGA_COLD
+                || biome == net.minecraft.init.Biomes.ICE_PLAINS
+                || biome == net.minecraft.init.Biomes.ICE_MOUNTAINS
+                || biome == net.minecraft.init.Biomes.FROZEN_RIVER
+                || biome == net.minecraft.init.Biomes.FROZEN_OCEAN;
     }
 
     @Override
@@ -68,5 +110,4 @@ public class WorldProviderLastDay extends WorldProvider {
                 vanilla.z * 0.3                   // beaucoup moins de bleu
         );
     }
-
 }
