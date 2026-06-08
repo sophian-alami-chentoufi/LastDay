@@ -40,11 +40,14 @@ import java.util.List;
 import java.util.Random;
 
 public class ChunkGeneratorLastDay implements IChunkGenerator {
+
+    // 85% des troncs supprimés
+    private static final float TREE_REMOVE_CHANCE = 0.85f;
+
     // Probabilité de remplacer herbe/terre par sable ou magma (0.0 = jamais, 1.0 = toujours)
     private static final float WASTELAND_CHANCE = 0.5f;
 
     protected static final IBlockState STONE = Blocks.STONE.getDefaultState();
-    // ← ICI : AIR au lieu de WATER
     protected static final IBlockState OCEAN = Blocks.AIR.getDefaultState();
 
     private final Random rand;
@@ -373,6 +376,7 @@ public class ChunkGeneratorLastDay implements IChunkGenerator {
 
         biome.decorate(this.world, this.rand, new BlockPos(i, 0, j));
 
+
         if (TerrainGen.populate(this, this.world, this.rand, x, z, flag,
                 PopulateChunkEvent.Populate.EventType.ANIMALS))
             WorldEntitySpawner.performWorldGenSpawning(this.world, biome, i + 8, j + 8, 16, 16, this.rand);
@@ -392,9 +396,26 @@ public class ChunkGeneratorLastDay implements IChunkGenerator {
             }
         }
 
-        // Twist 1 : remplace herbe/terre par sable ou magma
+
         int startX = x * 16;
         int startZ = z * 16;
+
+        // Twist 3 : réduit le taux d'apparition d'arbres
+        for (int bx = startX; bx < startX + 16; bx++) {
+            for (int bz = startZ; bz < startZ + 16; bz++) {
+                for (int by = 0; by < 128; by++) {
+                    BlockPos pos = new BlockPos(bx, by, bz);
+                    Block block = this.world.getBlockState(pos).getBlock();
+                    if (block == Blocks.LOG || block == Blocks.LOG2
+                            || block == Blocks.LEAVES || block == Blocks.LEAVES2) {
+                        if (this.rand.nextFloat() < TREE_REMOVE_CHANCE) {
+                            this.world.setBlockState(pos, Blocks.AIR.getDefaultState(), 2);
+                        }
+                    }
+                }
+            }
+        }
+        // Twist 1 : remplace herbe/terre par sable ou magma
         for (int bx = startX; bx < startX + 16; bx++) {
             for (int bz = startZ; bz < startZ + 16; bz++) {
                 for (int by = 0; by < 128; by++) {

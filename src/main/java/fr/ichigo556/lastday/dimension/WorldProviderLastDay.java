@@ -110,4 +110,10 @@ public class WorldProviderLastDay extends WorldProvider {
                 vanilla.z * 0.3                   // beaucoup moins de bleu
         );
     }
+
+    //L'eau s'évapore
+    @Override
+    public boolean doesWaterVaporize() {
+        return true;
+    }
 }
