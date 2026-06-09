@@ -1,7 +1,5 @@
 /*
 Handlers :
-- 1/2 que tous les mobs qui pop exposé a la surface (canSeeSky()) soit mise en feu
-- Parcticule de cendre dans l'air (meme particule généré que quand on éteint un feu ou quand on transforme de la lave en obsi
 - Incendie aléatoire autour du joueur
 - Eclaire aléatoire autour du joueur
 - exploion aléatoire autour du joueur (si possible etre cumulé avec des météorites)
