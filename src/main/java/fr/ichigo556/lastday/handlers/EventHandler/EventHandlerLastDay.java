@@ -5,8 +5,10 @@ import fr.ichigo556.lastday.dimension.WorldProviderLastDay;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.util.EnumParticleTypes;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -17,6 +19,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 public class EventHandlerLastDay {
     public static int nbParticules = 80; //80 particules par seconde dans un grand rayon autour du joueur
+    public static int nbFlammes = 5; //Nombres de flammes par econdes
 
 
     @SubscribeEvent
@@ -56,6 +59,41 @@ public class EventHandlerLastDay {
                     x, y, z,
                     0, 0.01, 0
             );
+        }
+    }
+
+
+
+
+    //Event 2 : Incendies aléatoire autour du joueur
+    @SubscribeEvent
+    public void onServerTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        if (event.player.world.isRemote) return;
+        if (!(event.player.world.provider instanceof WorldProviderLastDay)) return;
+
+        EntityPlayer player = event.player;
+
+        // Toutes les 5 secondes environ
+        if (player.world.getTotalWorldTime() % 20 != 0) return;
+
+        // 1 chance sur 3 de déclencher un incendie
+        if (player.world.rand.nextInt(3) != 0) return;
+
+        for(int i = 0; i< nbFlammes; i++) {
+            // Position aléatoire autour du joueur
+            int range = 50;
+            int x = (int) player.posX + player.world.rand.nextInt(range * 2) - range;
+            int z = (int) player.posZ + player.world.rand.nextInt(range * 2) - range;
+
+            // Cherche le sol
+            BlockPos ground = player.world.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z));
+            BlockPos above = ground; // bloc au dessus du sol
+
+            // Pose du feu si le bloc au dessus est de l'air
+            if (player.world.isAirBlock(above)) {
+                player.world.setBlockState(above, Blocks.FIRE.getDefaultState(), 3);
+            }
         }
     }
 

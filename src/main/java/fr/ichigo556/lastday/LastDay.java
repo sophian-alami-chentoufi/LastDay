@@ -1,6 +1,5 @@
 /*
 Handlers :
-- Incendie aléatoire autour du joueur
 - Eclaire aléatoire autour du joueur
 - exploion aléatoire autour du joueur (si possible etre cumulé avec des météorites)
 (- un effet de brume)
