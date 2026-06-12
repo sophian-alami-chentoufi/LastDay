@@ -1,12 +1,14 @@
 /*
+World :
+- Lors de la génération du monde, placer des certains blocs aléatoires dans le ciel un peu comme Jupiter
+
 Handlers :
-- Eclaire aléatoire autour du joueur
-- exploion aléatoire autour du joueur (si possible etre cumulé avec des météorites)
 (- un effet de brume)
  */
 package fr.ichigo556.lastday;
 
 import fr.ichigo556.lastday.dimension.ModDimensions;
+import fr.ichigo556.lastday.entity.EntityRegisters;
 import fr.ichigo556.lastday.handlers.EventHandler.EventHandlerLastDay;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.EventHandler;
@@ -22,6 +24,9 @@ public class LastDay
     public static final String VERSION = "1.0";
     public static final int DIM_ID = 8;
 
+    @Mod.Instance
+    public static LastDay instance;
+
     private static Logger logger;
 
     @EventHandler
@@ -34,5 +39,6 @@ public class LastDay
     public void init(FMLInitializationEvent event) {
         EventHandlerLastDay.register();
         ModDimensions.registerDimensions();
+        EntityRegisters.register();
     }
 }
