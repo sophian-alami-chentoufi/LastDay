@@ -3,13 +3,11 @@ package fr.ichigo556.lastday.handlers.EventHandler;
 import fr.ichigo556.lastday.LastDay;
 import fr.ichigo556.lastday.dimension.WorldProviderLastDay;
 import fr.ichigo556.lastday.entity.MeteoriteEntity;
-import net.minecraft.client.Minecraft;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
-import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
@@ -17,11 +15,8 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
 public class EventHandlerLastDay {
-    public static int nbParticules = 50; //80 particules par seconde dans un grand rayon autour du joueur
     public static int nbFlammes = 5; //Nombres de flammes par econdes
 
     // ── Paramètres éclairs ───────────────────────────────────────────────────────
@@ -53,37 +48,26 @@ public class EventHandlerLastDay {
         player.changeDimension(targetDim, new TeleporterSimple(world));
     }
 
+    //Debug : affiche les ticks de la dimension
+    /*
+    @SubscribeEvent
+    public void onDebugTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        if (!(event.player.world.provider instanceof WorldProviderLastDay)) return;
+        event.player.sendMessage(new net.minecraft.util.text.TextComponentString("[LastDay DEBUG] Tick : " + event.player.world.getTotalWorldTime()));
+    }
+    */
+
+
+
+
+
+
+
+
+
 
     /* Event en lien avec l'ambiance de la dimension */
-
-    //Event 1 : Parcticule de cendre dans l'air (meme particule généré que quand on éteint un feu ou quand on transforme de la lave en obsi
-    @SubscribeEvent
-    @SideOnly(Side.CLIENT)
-    public void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
-
-        Minecraft mc = Minecraft.getMinecraft();
-        EntityPlayer player = mc.player;
-        if (player == null || mc.world == null) return;
-        if (!(mc.world.provider instanceof WorldProviderLastDay)) return;
-
-        // Spawne quelques particules autour du joueur à chaque tick
-        for (int i = 0; i < nbParticules; i++) {
-            double x = player.posX + (mc.world.rand.nextDouble() - 0.5) * 160;
-            double y = player.posY + mc.world.rand.nextDouble() * 80; // jusqu'à 40 blocs au dessus
-            double z = player.posZ + (mc.world.rand.nextDouble() - 0.5) * 160;
-
-            mc.world.spawnParticle(
-                    EnumParticleTypes.SMOKE_LARGE,
-                    x, y, z,
-                    0, 0.01, 0
-            );
-        }
-    }
-
-
-
-
     //Event 2 : Incendies aléatoire autour du joueur
     @SubscribeEvent
     public void onServerTick(TickEvent.PlayerTickEvent event) {
