@@ -36,7 +36,9 @@ public class LastDay
     @EventHandler
     public void init(FMLInitializationEvent event) {
         EventHandlerLastDay.register();
-        ClientEventHandler.register();
+        if(event.getSide().isClient()) {
+            ClientEventHandler.register();
+        }
         ModDimensions.registerDimensions();
         EntityRegisters.register();
     }

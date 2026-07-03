@@ -79,12 +79,6 @@ public class WorldProviderLastDay extends WorldProvider {
         return new ChunkGeneratorLastDay(world);
     }
 
-    // Soleil figé bas sur l'horizon
-    @Override
-    public float calculateCelestialAngle(long worldTime, float partialTicks) {
-        return 0.03F;
-    }
-
     @Override
     @SideOnly(Side.CLIENT)
     public boolean isSkyColored() {

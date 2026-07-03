@@ -2,6 +2,7 @@ package fr.ichigo556.lastday.handlers.EventHandler;
 
 import fr.ichigo556.lastday.dimension.WorldProviderLastDay;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraftforge.client.event.EntityViewRenderEvent;
@@ -25,10 +26,14 @@ public class ClientEventHandler {
 
     @SubscribeEvent
     public void onFogDensity(EntityViewRenderEvent.RenderFogEvent event) {
-        if (!(Minecraft.getMinecraft().world.provider instanceof WorldProviderLastDay)) return;
 
-        org.lwjgl.opengl.GL11.glFogf(org.lwjgl.opengl.GL11.GL_FOG_START, FOG_START);
-        org.lwjgl.opengl.GL11.glFogf(org.lwjgl.opengl.GL11.GL_FOG_END, FOG_END);
+        Minecraft mc = Minecraft.getMinecraft();
+
+        if (!(mc.world.provider instanceof WorldProviderLastDay))
+            return;
+
+        GlStateManager.setFogStart(FOG_START);
+        GlStateManager.setFogEnd(FOG_END);
     }
 
     //Event 1 : Parcticule de cendre dans l'air (meme particule généré que quand on éteint un feu ou quand on transforme de la lave en obsi

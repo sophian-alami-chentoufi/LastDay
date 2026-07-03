@@ -236,6 +236,38 @@ public class ChunkGeneratorLastDay implements IChunkGenerator {
                 this.woodlandMansionGenerator.generate(this.world, x, z, primer);
         }
 
+        //Gestions des twits de terrains
+        for (int localX = 0; localX < 16; localX++) {
+            for (int localZ = 0; localZ < 16; localZ++) {
+                for (int y = 0; y < 256; y++) {
+                    IBlockState state = primer.getBlockState(localX, y, localZ);
+                    //Twist 2 : bloc de magma / sable
+                    if (state.getBlock() == Blocks.GRASS || state.getBlock() == Blocks.DIRT) {
+                        if (this.rand.nextFloat()<WASTELAND_CHANCE) {
+                            Block replacement = this.rand.nextBoolean() ? Blocks.MAGMA : Blocks.SAND;
+                            primer.setBlockState(
+                                    localX,
+                                    y,
+                                    localZ,
+                                    replacement.getDefaultState()
+                            );
+                        }
+                    }
+                    //Twist 3 : disparition des arbres
+                    if(state.getBlock() == Blocks.LOG || state.getBlock() == Blocks.LOG2 || state.getBlock() == Blocks.LEAVES || state.getBlock() == Blocks.LEAVES2){
+                        if(this.rand.nextFloat()<TREE_REMOVE_CHANCE){
+                            primer.setBlockState(
+                                    localX,
+                                    y,
+                                    localZ,
+                                    Blocks.AIR.getDefaultState()
+                            );
+                        }
+                    }
+                }
+            }
+        }
+
         Chunk chunk = new Chunk(this.world, primer, x, z);
         byte[] abyte = chunk.getBiomeArray();
         for (int i = 0; i < abyte.length; ++i) {
@@ -392,41 +424,6 @@ public class ChunkGeneratorLastDay implements IChunkGenerator {
                         this.world.setBlockState(bp2, Blocks.ICE.getDefaultState(), 2);
                     if (this.world.canSnowAt(bp1, true))
                         this.world.setBlockState(bp1, Blocks.SNOW_LAYER.getDefaultState(), 2);
-                }
-            }
-        }
-
-
-        int startX = x * 16;
-        int startZ = z * 16;
-
-        // Twist 3 : réduit le taux d'apparition d'arbres
-        for (int bx = startX; bx < startX + 16; bx++) {
-            for (int bz = startZ; bz < startZ + 16; bz++) {
-                for (int by = 0; by < 128; by++) {
-                    BlockPos pos = new BlockPos(bx, by, bz);
-                    Block block = this.world.getBlockState(pos).getBlock();
-                    if (block == Blocks.LOG || block == Blocks.LOG2
-                            || block == Blocks.LEAVES || block == Blocks.LEAVES2) {
-                        if (this.rand.nextFloat() < TREE_REMOVE_CHANCE) {
-                            this.world.setBlockState(pos, Blocks.AIR.getDefaultState(), 2);
-                        }
-                    }
-                }
-            }
-        }
-        // Twist 1 : remplace herbe/terre par sable ou magma
-        for (int bx = startX; bx < startX + 16; bx++) {
-            for (int bz = startZ; bz < startZ + 16; bz++) {
-                for (int by = 0; by < 128; by++) {
-                    BlockPos pos = new BlockPos(bx, by, bz);
-                    net.minecraft.block.Block block = this.world.getBlockState(pos).getBlock();
-                    if (block == Blocks.GRASS || block == Blocks.DIRT) {
-                        if (this.rand.nextFloat() < WASTELAND_CHANCE) {
-                            Block replacement = this.rand.nextBoolean() ? Blocks.SAND : Blocks.MAGMA;
-                            this.world.setBlockState(pos, replacement.getDefaultState(), 2);
-                        }
-                    }
                 }
             }
         }
