@@ -1,7 +1,3 @@
-/*
-World :
-(- Lors de la génération du monde, placer des certains blocs aléatoires dans le ciel un peu comme Jupiter)
- */
 package fr.ichigo556.lastday;
 
 import fr.ichigo556.lastday.dimension.ModDimensions;

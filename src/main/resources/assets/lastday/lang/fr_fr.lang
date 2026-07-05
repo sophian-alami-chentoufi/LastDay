@@ -1,0 +1,5 @@
+item.acceleration_stone.name=Pierre d'accélération
+item.slow_down_stone.name=Pierre de ralentissement
+item.stop_stone.name=Pierre d'arrêt
+item.space_stone.name=Pierre de l'espace
+item.observatory_triggerer.name=Déclencheur
