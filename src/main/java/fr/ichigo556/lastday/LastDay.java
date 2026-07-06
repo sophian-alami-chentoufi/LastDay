@@ -1,3 +1,5 @@
+//Je crois que si on meurt dans lastday, on respawn la bas et pas dans l'overworld...
+
 package fr.ichigo556.lastday;
 
 import fr.ichigo556.lastday.dimension.ModDimensions;

@@ -3,6 +3,7 @@ package fr.ichigo556.lastday.data;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.storage.WorldSavedData;
 
@@ -14,9 +15,12 @@ public class LastDayData extends WorldSavedData {
 
     private static final String DATA_NAME = "lastday_data";
 
+    //Stones
     public Set<UUID> candidatStopStone = new HashSet<>();
 
-
+    //AncientObservatory
+    public BlockPos observatoryPos = null;
+    public boolean observatoryGenerated = false;
 
 
 
@@ -49,6 +53,15 @@ public class LastDayData extends WorldSavedData {
             candidatStopStone.add(UUID.fromString(id));
         }
 
+        observatoryGenerated = nbt.getBoolean("observatoryGenerated");
+
+        if(nbt.hasKey("observatoryX")){
+            observatoryPos = new BlockPos(
+                    nbt.getInteger("observatoryX"),
+                    nbt.getInteger("observatoryY"),
+                    nbt.getInteger("observatoryZ"));
+        }
+
     }
 
 
@@ -67,6 +80,14 @@ public class LastDayData extends WorldSavedData {
         }
 
         compound.setTag("joueurs", list);
+
+        compound.setBoolean("observatoryGenerated", observatoryGenerated);
+
+        if(observatoryPos != null){
+            compound.setInteger("observatoryX", observatoryPos.getX());
+            compound.setInteger("observatoryY", observatoryPos.getY());
+            compound.setInteger("observatoryZ", observatoryPos.getZ());
+        }
 
         return compound;
 

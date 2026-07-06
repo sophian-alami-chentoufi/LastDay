@@ -5,6 +5,7 @@ import fr.ichigo556.lastday.data.LastDayData;
 import fr.ichigo556.lastday.dimension.WorldProviderLastDay;
 import fr.ichigo556.lastday.entity.MeteoriteEntity;
 import fr.ichigo556.lastday.init.ModItem;
+import fr.ichigo556.lastday.structures.AncientObservatoryGenerator;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCrops;
 import net.minecraft.entity.effect.EntityLightningBolt;
@@ -14,6 +15,8 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.MinecraftForge;
@@ -71,12 +74,64 @@ public class EventHandlerLastDay {
     */
 
 
+    //Génère une seul fois la position de l'Ancient Observatory
+    @SubscribeEvent
+    public void createObservatoryPosition(PlayerEvent.PlayerLoggedInEvent event){
 
+        if(event.player.world.isRemote)
+            return;
 
+        if(event.player.dimension != 0)
+            return;
 
+        LastDayData data = LastDayData.get(event.player.world);
 
+        if(data.observatoryPos != null)
+            return;
 
+        WorldServer world = (WorldServer) event.player.world;
 
+        int x = world.rand.nextInt(30000) - 15000;
+        int z = world.rand.nextInt(30000) - 15000;
+
+        int y = world.getTopSolidOrLiquidBlock(new BlockPos(x,0,z)).getY();
+
+        data.observatoryPos = new BlockPos(x,y,z);
+
+        data.markDirty();
+    }
+
+    //Générer l'Ancient Observatory quand un joueur s'approche
+    @SubscribeEvent
+    public void generateObservatory(TickEvent.PlayerTickEvent event){
+
+        if(event.phase != TickEvent.Phase.END)
+            return;
+
+        if(event.player.world.isRemote)
+            return;
+
+        if(event.player.dimension != 0)
+            return;
+
+        LastDayData data = LastDayData.get(event.player.world);
+
+        if(data.observatoryGenerated)
+            return;
+
+        if(data.observatoryPos == null)
+            return;
+
+        if(event.player.getDistanceSq(data.observatoryPos) > 200 * 200)
+            return;
+
+        AncientObservatoryGenerator.generate(
+                (WorldServer)event.player.world,
+                data.observatoryPos);
+
+        data.observatoryGenerated = true;
+        data.markDirty();
+    }
 
 
 
@@ -171,6 +226,38 @@ public class EventHandlerLastDay {
         if(!player.inventory.hasItemStack(stack)) {
             player.addItemStackToInventory(stack);
         }
+    }
+
+    //Donne les coos de l'Ancient Observatory quand on clique droit avec l'Observatory Triggerer
+    @SubscribeEvent
+    public void onUseObservatoryTriggerer(PlayerInteractEvent.RightClickItem event) {
+
+        if (event.getWorld().isRemote)
+            return;
+
+        if (event.getItemStack().getItem() != ModItem.OBSERVATORY_TRIGGERER)
+            return;
+
+        LastDayData data = LastDayData.get(event.getWorld());
+
+        if (data.observatoryPos == null) {
+            event.getEntityPlayer().sendMessage(
+                    new TextComponentString("Observatory not generated.")
+            );
+            return;
+        }
+
+        BlockPos pos = data.observatoryPos;
+
+        event.getEntityPlayer().sendMessage(
+                new TextComponentString(
+                        TextFormatting.GRAY + "The Triggerer resonates...\n" +
+                                TextFormatting.DARK_PURPLE+ "Forgotten coordinates recovered:\n"+
+                        TextFormatting.GRAY + "  X: " +TextFormatting.GOLD + pos.getX() +
+                        TextFormatting.GRAY + "  Y: " +TextFormatting.GOLD + "???" +
+                        TextFormatting.GRAY + "  Z: " +TextFormatting.GOLD + pos.getZ()
+                )
+        );
     }
 
 
