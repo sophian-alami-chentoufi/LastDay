@@ -11,6 +11,7 @@ import net.minecraft.block.BlockCrops;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Biomes;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
@@ -19,6 +20,7 @@ import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
+import net.minecraft.world.biome.Biome;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -91,14 +93,29 @@ public class EventHandlerLastDay {
 
         WorldServer world = (WorldServer) event.player.world;
 
-        int x = world.rand.nextInt(30000) - 15000;
-        int z = world.rand.nextInt(30000) - 15000;
+        while (true) {
 
-        int y = world.getTopSolidOrLiquidBlock(new BlockPos(x,0,z)).getY();
+            int x = world.rand.nextInt(30000) - 15000;
+            int z = world.rand.nextInt(30000) - 15000;
 
-        data.observatoryPos = new BlockPos(x,y,z);
+            BlockPos pos = world.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z));
 
-        data.markDirty();
+            Biome biome = world.getBiome(pos);
+
+            if (biome != Biomes.PLAINS
+                    && biome != Biomes.FOREST
+                    && biome != Biomes.BIRCH_FOREST
+                    && biome != Biomes.ROOFED_FOREST
+                    && biome != Biomes.TAIGA)
+                continue;
+
+            if (!AncientObservatoryGenerator.isValidLocation(world, pos))
+                continue;
+
+            data.observatoryPos = pos;
+            data.markDirty();
+            break;
+        }
     }
 
     //Générer l'Ancient Observatory quand un joueur s'approche
