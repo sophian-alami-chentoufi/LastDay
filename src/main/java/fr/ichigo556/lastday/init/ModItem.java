@@ -24,4 +24,5 @@ public class ModItem {
         event.getRegistry().register(SPACE_STONE);
         event.getRegistry().register(OBSERVATORY_TRIGGERER);
     }
+
 }
