@@ -22,6 +22,8 @@ public class LastDayData extends WorldSavedData {
     public BlockPos observatoryPos = null;
     public boolean observatoryGenerated = false;
 
+    public boolean ruinedObservatoryGenerated = false;
+
 
 
 
@@ -54,6 +56,7 @@ public class LastDayData extends WorldSavedData {
         }
 
         observatoryGenerated = nbt.getBoolean("observatoryGenerated");
+        ruinedObservatoryGenerated = nbt.getBoolean("ruinedObservatoryGenerated");
 
         if(nbt.hasKey("observatoryX")){
             observatoryPos = new BlockPos(
@@ -82,6 +85,7 @@ public class LastDayData extends WorldSavedData {
         compound.setTag("joueurs", list);
 
         compound.setBoolean("observatoryGenerated", observatoryGenerated);
+        compound.setBoolean("ruinedObservatoryGenerated", ruinedObservatoryGenerated);
 
         if(observatoryPos != null){
             compound.setInteger("observatoryX", observatoryPos.getX());

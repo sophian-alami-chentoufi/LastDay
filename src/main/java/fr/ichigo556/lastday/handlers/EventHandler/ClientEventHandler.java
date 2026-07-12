@@ -1,5 +1,6 @@
 package fr.ichigo556.lastday.handlers.EventHandler;
 
+import fr.ichigo556.lastday.client.TimeChangerAnimation;
 import fr.ichigo556.lastday.dimension.WorldProviderLastDay;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
@@ -39,7 +40,7 @@ public class ClientEventHandler {
     //Event 1 : Parcticule de cendre dans l'air (meme particule généré que quand on éteint un feu ou quand on transforme de la lave en obsi
     @SubscribeEvent
     @SideOnly(Side.CLIENT)
-    public void onClientTick(TickEvent.ClientTickEvent event) {
+    public void onGenerateCendresParticules(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
 
         Minecraft mc = Minecraft.getMinecraft();
@@ -59,6 +60,20 @@ public class ClientEventHandler {
                     0, 0.01, 0
             );
         }
+    }
+
+
+    //Mettre a jour le fait que l'animation du tp est active ou non
+    @SubscribeEvent
+    public void onClientTick(TickEvent.ClientTickEvent event) {
+
+        if(event.phase != TickEvent.Phase.END)
+            return;
+
+        if(!TimeChangerAnimation.running)
+            return;
+
+        TimeChangerAnimation.update();
     }
 
     public static void register(){

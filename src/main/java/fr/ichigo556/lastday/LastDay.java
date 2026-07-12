@@ -1,4 +1,4 @@
-//Je crois que si on meurt dans lastday, on respawn la bas et pas dans l'overworld...
+//Régler tout les problèmes lié a la textures des deux bloc (y compris le changement de texture du Localisator quand on utilise l'Observatory Triggerer)
 
 package fr.ichigo556.lastday;
 
@@ -6,6 +6,7 @@ import fr.ichigo556.lastday.dimension.ModDimensions;
 import fr.ichigo556.lastday.entity.EntityRegisters;
 import fr.ichigo556.lastday.handlers.EventHandler.ClientEventHandler;
 import fr.ichigo556.lastday.handlers.EventHandler.EventHandlerLastDay;
+import fr.ichigo556.lastday.network.PacketHandler;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.EventHandler;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
@@ -39,5 +40,8 @@ public class LastDay
         }
         ModDimensions.registerDimensions();
         EntityRegisters.register();
+
+        PacketHandler.register();
+
     }
 }

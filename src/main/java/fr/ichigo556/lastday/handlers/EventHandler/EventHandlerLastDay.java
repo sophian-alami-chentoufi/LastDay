@@ -4,7 +4,10 @@ import fr.ichigo556.lastday.LastDay;
 import fr.ichigo556.lastday.data.LastDayData;
 import fr.ichigo556.lastday.dimension.WorldProviderLastDay;
 import fr.ichigo556.lastday.entity.MeteoriteEntity;
+import fr.ichigo556.lastday.init.ModBlocks;
 import fr.ichigo556.lastday.init.ModItem;
+import fr.ichigo556.lastday.network.PacketHandler;
+import fr.ichigo556.lastday.network.PacketStartTimeChanger;
 import fr.ichigo556.lastday.structures.AncientObservatoryGenerator;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCrops;
@@ -131,7 +134,8 @@ public class EventHandlerLastDay {
         if(event.player.dimension != 0)
             return;
 
-        LastDayData data = LastDayData.get(event.player.world);
+        WorldServer overworld = event.player.getServer().getWorld(0);
+        LastDayData data = LastDayData.get(overworld);
 
         if(data.observatoryGenerated)
             return;
@@ -147,6 +151,39 @@ public class EventHandlerLastDay {
                 data.observatoryPos);
 
         data.observatoryGenerated = true;
+        data.markDirty();
+    }
+
+
+    @SubscribeEvent
+    public void generateRuinedObservatory(TickEvent.PlayerTickEvent event) {
+
+        if(event.phase != TickEvent.Phase.END)
+            return;
+
+        if(event.player.world.isRemote)
+            return;
+
+        if(event.player.dimension != LastDay.DIM_ID)
+            return;
+
+        WorldServer overworld = event.player.getServer().getWorld(0);
+        LastDayData data = LastDayData.get(overworld);
+
+        if(data.ruinedObservatoryGenerated)
+            return;
+
+        if(data.observatoryPos == null)
+            return;
+
+        if(event.player.getDistanceSq(data.observatoryPos) > 200 * 200)
+            return;
+
+        AncientObservatoryGenerator.generateRuins(
+                (WorldServer) event.player.world,
+                data.observatoryPos);
+
+        data.ruinedObservatoryGenerated = true;
         data.markDirty();
     }
 
@@ -255,7 +292,8 @@ public class EventHandlerLastDay {
         if (event.getItemStack().getItem() != ModItem.OBSERVATORY_TRIGGERER)
             return;
 
-        LastDayData data = LastDayData.get(event.getWorld());
+        WorldServer overworld = event.getEntityPlayer().getServer().getWorld(0);
+        LastDayData data = LastDayData.get(overworld);
 
         if (data.observatoryPos == null) {
             event.getEntityPlayer().sendMessage(
@@ -394,6 +432,38 @@ public class EventHandlerLastDay {
             world.spawnEntity(new MeteoriteEntity(world, x, y, z));
         }
     }
+
+
+
+    //Activer l'animation de tp, puis tp le joueur vers LastDay (ou l'overworld)
+    @SubscribeEvent
+    public void onRightClickTimeChanger(PlayerInteractEvent.RightClickBlock event){
+
+        if(event.getWorld().isRemote)
+            return;
+
+        if(event.getWorld().getBlockState(event.getPos()).getBlock() != ModBlocks.TIME_CHANGER)
+            return;
+
+        EntityPlayerMP player = (EntityPlayerMP) event.getEntityPlayer();
+
+
+        if(player.dimension == 0) {
+            PacketHandler.INSTANCE.sendTo(
+                    new PacketStartTimeChanger(),
+                    player);
+
+            event.setCanceled(true);
+        }
+        else{
+            player.changeDimension(0, new TeleporterSimple(player.getServerWorld()));
+            player.sendMessage(new TextComponentString(
+                    TextFormatting.GRAY +
+                            "The flow of time has stabilized."
+            ));
+        }
+    }
+
 
 
 

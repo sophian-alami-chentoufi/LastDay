@@ -110,4 +110,14 @@ public class WorldProviderLastDay extends WorldProvider {
     public boolean doesWaterVaporize() {
         return true;
     }
+
+    @Override
+    public boolean canRespawnHere() {
+        return false;
+    }
+
+    @Override
+    public int getRespawnDimension(net.minecraft.entity.player.EntityPlayerMP player) {
+        return 0; // Overworld
+    }
 }

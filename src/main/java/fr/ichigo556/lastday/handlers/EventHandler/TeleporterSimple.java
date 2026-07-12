@@ -15,7 +15,7 @@ public class TeleporterSimple extends Teleporter {
 
     @Override
     public void placeInPortal(Entity entity, float rotationYaw) {
-        entity.setPosition(0, 80, 0); // position safe
+        entity.setPosition(entity.getPosition().getX(), entity.getPosition().getY(), entity.getPosition().getZ()); // position identique a l'overworld
         entity.motionX = 0;
         entity.motionY = 0;
         entity.motionZ = 0;

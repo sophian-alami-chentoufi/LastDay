@@ -32,6 +32,25 @@ public class AncientObservatoryGenerator {
         template.addBlocksToWorld(world, pos, settings);
     }
 
+    public static void generateRuins(WorldServer world, BlockPos pos) {
+
+        MinecraftServer server = world.getMinecraftServer();
+
+        TemplateManager manager = world.getStructureTemplateManager();
+
+        Template template = manager.get(
+                server,
+                new ResourceLocation(
+                        "lastday",
+                        "lastday_ancient_observatory_ruins"));
+
+        PlacementSettings settings = new PlacementSettings()
+                .setRotation(Rotation.NONE)
+                .setMirror(Mirror.NONE);
+
+        template.addBlocksToWorld(world, pos, settings);
+    }
+
     public static boolean isValidLocation(WorldServer world, BlockPos center) {
 
         int minY = Integer.MAX_VALUE;
