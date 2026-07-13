@@ -22,7 +22,12 @@ public class LastDayData extends WorldSavedData {
     public BlockPos observatoryPos = null;
     public boolean observatoryGenerated = false;
 
+    //AncientObservatory ruins
     public boolean ruinedObservatoryGenerated = false;
+
+    //Localisator on/off
+    public BlockPos activatedLocalisator = null;
+    public long localisatorDeactivateTick = -1;
 
 
 
@@ -58,6 +63,16 @@ public class LastDayData extends WorldSavedData {
         observatoryGenerated = nbt.getBoolean("observatoryGenerated");
         ruinedObservatoryGenerated = nbt.getBoolean("ruinedObservatoryGenerated");
 
+        localisatorDeactivateTick = nbt.getLong("localisatorDeactivateTick");
+
+        if (nbt.hasKey("localisatorX")) {
+            activatedLocalisator = new BlockPos(
+                    nbt.getInteger("localisatorX"),
+                    nbt.getInteger("localisatorY"),
+                    nbt.getInteger("localisatorZ")
+            );
+        }
+
         if(nbt.hasKey("observatoryX")){
             observatoryPos = new BlockPos(
                     nbt.getInteger("observatoryX"),
@@ -86,6 +101,16 @@ public class LastDayData extends WorldSavedData {
 
         compound.setBoolean("observatoryGenerated", observatoryGenerated);
         compound.setBoolean("ruinedObservatoryGenerated", ruinedObservatoryGenerated);
+
+        compound.setLong("localisatorDeactivateTick", localisatorDeactivateTick);
+
+        if (activatedLocalisator != null) {
+            compound.setInteger("localisatorX", activatedLocalisator.getX());
+            compound.setInteger("localisatorY", activatedLocalisator.getY());
+            compound.setInteger("localisatorZ", activatedLocalisator.getZ());
+        }
+
+
 
         if(observatoryPos != null){
             compound.setInteger("observatoryX", observatoryPos.getX());

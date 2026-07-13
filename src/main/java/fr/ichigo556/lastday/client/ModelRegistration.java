@@ -1,8 +1,10 @@
 package fr.ichigo556.lastday.client;
 
 import fr.ichigo556.lastday.LastDay;
+import fr.ichigo556.lastday.init.ModBlocks;
 import fr.ichigo556.lastday.init.ModItem;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
+import net.minecraft.item.Item;
 import net.minecraftforge.client.event.ModelRegistryEvent;
 import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.fml.common.Mod;
@@ -54,6 +56,30 @@ public class ModelRegistration {
                 0,
                 new ModelResourceLocation(
                         ModItem.OBSERVATORY_TRIGGERER.getRegistryName(),
+                        "inventory"
+                )
+        );
+
+
+
+
+
+
+
+        ModelLoader.setCustomModelResourceLocation(
+                Item.getItemFromBlock(ModBlocks.TIME_CHANGER),
+                0,
+                new ModelResourceLocation(
+                        ModBlocks.TIME_CHANGER.getRegistryName(),
+                        "inventory"
+                )
+        );
+
+        ModelLoader.setCustomModelResourceLocation(
+                Item.getItemFromBlock(ModBlocks.LOCALISATOR),
+                0,
+                new ModelResourceLocation(
+                        ModBlocks.LOCALISATOR.getRegistryName(),
                         "inventory"
                 )
         );

@@ -1,7 +1,10 @@
 {
   "variants": {
-    "normal": {
-      "model": "lastday:localisator"
+    "activated=false": {
+      "model": "lastday:localisator_off"
+    },
+    "activated=true": {
+      "model": "lastday:localisator_on"
     }
   }
 }

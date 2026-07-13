@@ -1,6 +1,7 @@
 package fr.ichigo556.lastday.handlers.EventHandler;
 
 import fr.ichigo556.lastday.LastDay;
+import fr.ichigo556.lastday.blocks.BlockLocalisator;
 import fr.ichigo556.lastday.data.LastDayData;
 import fr.ichigo556.lastday.dimension.WorldProviderLastDay;
 import fr.ichigo556.lastday.entity.MeteoriteEntity;
@@ -313,6 +314,56 @@ public class EventHandlerLastDay {
                         TextFormatting.GRAY + "  Z: " +TextFormatting.GOLD + pos.getZ()
                 )
         );
+
+        int x = data.observatoryPos.getX()+16;
+        int z = data.observatoryPos.getZ()+18;
+        int y = 100;
+        for(int i = 0; i<256; i++){
+            BlockPos checkPos = new BlockPos(x,i,z);
+            if (event.getWorld().getBlockState(checkPos).getBlock() == ModBlocks.LOCALISATOR) {
+                y = i;
+                break;
+            }
+        }
+        BlockPos localisatorPos = new BlockPos(x,y,z);
+        //Trouver la pos du localisator
+        event.getWorld().setBlockState(
+                localisatorPos,
+                event.getWorld().getBlockState(localisatorPos)
+                        .withProperty(BlockLocalisator.ACTIVATED, true)
+        );
+
+        data.activatedLocalisator = localisatorPos;
+        data.localisatorDeactivateTick = event.getWorld().getTotalWorldTime() + 100;
+        data.markDirty();
+    }
+
+    @SubscribeEvent
+    public void updateLocalisator(TickEvent.WorldTickEvent event) {
+
+        if (event.phase != TickEvent.Phase.END)
+            return;
+
+        if (event.world.isRemote)
+            return;
+
+        LastDayData data = LastDayData.get(event.world);
+
+        if (data.activatedLocalisator == null)
+            return;
+
+        if (event.world.getTotalWorldTime() < data.localisatorDeactivateTick)
+            return;
+
+        event.world.setBlockState(
+                data.activatedLocalisator,
+                event.world.getBlockState(data.activatedLocalisator)
+                        .withProperty(BlockLocalisator.ACTIVATED, false)
+        );
+
+        data.activatedLocalisator = null;
+        data.localisatorDeactivateTick = -1;
+        data.markDirty();
     }
 
 

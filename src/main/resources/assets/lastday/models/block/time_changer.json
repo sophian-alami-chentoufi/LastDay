@@ -1,6 +1,10 @@
 {
-  "parent": "block/cube_all",
+  "parent": "block/orientable",
   "textures": {
-    "all": "lastday:block/time_changer"
+    "top": "lastday:blocks/time_changer_top_bottom_back",
+    "front": "lastday:blocks/time_changer_left_right",
+    "side": "lastday:blocks/time_changer_left_right",
+    "bottom": "lastday:blocks/time_changer_top_bottom_back"
   }
 }
+
