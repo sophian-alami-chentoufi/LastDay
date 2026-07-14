@@ -12,7 +12,7 @@ public class PacketHandler {
     public static void register() {
 
         INSTANCE.registerMessage(
-                PacketStartTimeChanger.Handler.class,
+                PacketStartTimeChangerHandler.class,
                 PacketStartTimeChanger.class,
                 0,
                 Side.CLIENT);

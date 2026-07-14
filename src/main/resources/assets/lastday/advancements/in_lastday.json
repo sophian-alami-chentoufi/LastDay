@@ -1,0 +1,20 @@
+{
+  "parent": "lastday:lastday_root",
+  "display": {
+    "icon": { "item": "lastday:time_changer" },
+    "title": "1 Billion years later...",
+    "description": "Enter in LastDay dimension for the first time",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "entered_lastday": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "lastday_dim"
+      }
+    }
+  }
+}

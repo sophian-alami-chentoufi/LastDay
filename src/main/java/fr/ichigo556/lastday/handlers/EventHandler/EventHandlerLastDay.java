@@ -10,6 +10,8 @@ import fr.ichigo556.lastday.init.ModItem;
 import fr.ichigo556.lastday.network.PacketHandler;
 import fr.ichigo556.lastday.network.PacketStartTimeChanger;
 import fr.ichigo556.lastday.structures.AncientObservatoryGenerator;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCrops;
 import net.minecraft.entity.effect.EntityLightningBolt;
@@ -19,6 +21,7 @@ import net.minecraft.init.Biomes;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
@@ -294,16 +297,18 @@ public class EventHandlerLastDay {
             return;
 
         WorldServer overworld = event.getEntityPlayer().getServer().getWorld(0);
-        LastDayData data = LastDayData.get(overworld);
 
-        if (data.observatoryPos == null) {
+        LastDayData overworldData = LastDayData.get(overworld);
+        LastDayData currentWorldData = LastDayData.get(event.getWorld());
+
+        if (overworldData.observatoryPos == null) {
             event.getEntityPlayer().sendMessage(
                     new TextComponentString("Observatory not generated.")
             );
             return;
         }
 
-        BlockPos pos = data.observatoryPos;
+        BlockPos pos = overworldData.observatoryPos;
 
         event.getEntityPlayer().sendMessage(
                 new TextComponentString(
@@ -315,8 +320,8 @@ public class EventHandlerLastDay {
                 )
         );
 
-        int x = data.observatoryPos.getX()+16;
-        int z = data.observatoryPos.getZ()+18;
+        int x = overworldData.observatoryPos.getX()+16;
+        int z = overworldData.observatoryPos.getZ()+18;
         int y = 100;
         for(int i = 0; i<256; i++){
             BlockPos checkPos = new BlockPos(x,i,z);
@@ -333,9 +338,9 @@ public class EventHandlerLastDay {
                         .withProperty(BlockLocalisator.ACTIVATED, true)
         );
 
-        data.activatedLocalisator = localisatorPos;
-        data.localisatorDeactivateTick = event.getWorld().getTotalWorldTime() + 100;
-        data.markDirty();
+        currentWorldData.activatedLocalisator = localisatorPos;
+        currentWorldData.localisatorDeactivateTick = event.getWorld().getTotalWorldTime() + 100;
+        currentWorldData.markDirty();
     }
 
     @SubscribeEvent

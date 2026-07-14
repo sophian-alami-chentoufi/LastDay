@@ -7,6 +7,7 @@ import net.minecraft.init.SoundEvents;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
 
+
 public class TimeChangerAnimation {
 
     public static boolean running = false;
