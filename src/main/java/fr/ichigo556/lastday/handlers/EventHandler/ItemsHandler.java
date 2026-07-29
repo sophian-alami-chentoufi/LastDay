@@ -1,0 +1,153 @@
+package fr.ichigo556.lastday.handlers.EventHandler;
+
+import fr.ichigo556.lastday.LastDay;
+import fr.ichigo556.lastday.blocks.BlockLocalisator;
+import fr.ichigo556.lastday.data.LastDayData;
+import fr.ichigo556.lastday.init.ModBlocks;
+import fr.ichigo556.lastday.init.ModItem;
+import fr.ichigo556.lastday.network.PacketHandler;
+import fr.ichigo556.lastday.network.PacketStartTimeChanger;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.util.EnumHand;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextFormatting;
+import net.minecraft.world.WorldServer;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+
+public class ItemsHandler {
+
+
+
+
+    //Donne les coos de l'Ancient Observatory quand on clique droit avec l'Observatory Triggerer
+    @SubscribeEvent
+    public void onUseObservatoryTriggerer(PlayerInteractEvent.RightClickItem event) {
+
+        if (event.getWorld().isRemote)
+            return;
+
+        if (event.getItemStack().getItem() != ModItem.OBSERVATORY_TRIGGERER)
+            return;
+
+        WorldServer overworld = event.getEntityPlayer().getServer().getWorld(0);
+
+        LastDayData overworldData = LastDayData.get(overworld);
+        LastDayData currentWorldData = LastDayData.get(event.getWorld());
+
+        if (overworldData.observatoryPos == null) {
+            event.getEntityPlayer().sendMessage(
+                    new TextComponentString("Observatory not generated.")
+            );
+            return;
+        }
+
+        BlockPos pos = overworldData.observatoryPos;
+
+        event.getEntityPlayer().sendMessage(
+                new TextComponentString(
+                        TextFormatting.GRAY + "The Triggerer resonates...\n" +
+                                TextFormatting.DARK_PURPLE+ "Forgotten coordinates recovered:\n"+
+                                TextFormatting.GRAY + "  X: " +TextFormatting.GOLD + pos.getX() +
+                                TextFormatting.GRAY + "  Y: " +TextFormatting.GOLD + "???" +
+                                TextFormatting.GRAY + "  Z: " +TextFormatting.GOLD + pos.getZ()
+                )
+        );
+
+        int x = overworldData.observatoryPos.getX()+16;
+        int z = overworldData.observatoryPos.getZ()+18;
+        int y = 100;
+        for(int i = 0; i<256; i++){
+            BlockPos checkPos = new BlockPos(x,i,z);
+            if (event.getWorld().getBlockState(checkPos).getBlock() == ModBlocks.LOCALISATOR) {
+                y = i;
+                break;
+            }
+        }
+        BlockPos localisatorPos = new BlockPos(x,y,z);
+        //Trouver la pos du localisator
+        event.getWorld().setBlockState(
+                localisatorPos,
+                event.getWorld().getBlockState(localisatorPos)
+                        .withProperty(BlockLocalisator.ACTIVATED, true)
+        );
+
+        currentWorldData.activatedLocalisator = localisatorPos;
+        currentWorldData.localisatorDeactivateTick = event.getWorld().getTotalWorldTime() + 100;
+        currentWorldData.markDirty();
+    }
+
+
+
+
+
+
+
+
+    //Activer l'animation de tp, puis tp le joueur vers LastDay (ou l'overworld)
+    @SubscribeEvent
+    public void onRightClickTimeChanger(PlayerInteractEvent.RightClickBlock event){
+
+        if(event.getHand() != EnumHand.MAIN_HAND)
+            return;
+
+        if(event.getWorld().isRemote)
+            return;
+
+        if(event.getWorld().getBlockState(event.getPos()).getBlock() != ModBlocks.TIME_CHANGER)
+            return;
+
+        // Le joueur doit tenir l'Observatory Triggerer
+        if(event.getItemStack().getItem() != ModItem.OBSERVATORY_TRIGGERER){
+            event.getEntityPlayer().sendMessage(new TextComponentString("The Observatory Triggerer must be kept"));
+            return;
+        }
+
+
+        EntityPlayerMP player = (EntityPlayerMP) event.getEntityPlayer();
+
+        WorldServer lastDay =
+                player.getServer().getWorld(LastDay.DIM_ID);
+
+        LastDayData data =
+                LastDayData.get(lastDay);
+
+        if(player.dimension == 0) {
+
+            if(data.lastDayEnded) {
+
+                player.sendMessage(new TextComponentString(
+                        TextFormatting.RED +
+                                "Time has come to an end."
+                ));
+
+                event.setCanceled(true);
+                return;
+            }
+
+            PacketHandler.INSTANCE.sendTo(
+                    new PacketStartTimeChanger(),
+                    player);
+
+            event.setCanceled(true);
+        }
+        else {
+
+            player.changeDimension(
+                    0,
+                    new TeleporterSimple(player.getServer().getWorld(0))
+            );
+
+            player.sendMessage(new TextComponentString(
+                    TextFormatting.GRAY +
+                            "The flow of time has stabilized."
+            ));
+        }
+    }
+
+
+
+
+
+}

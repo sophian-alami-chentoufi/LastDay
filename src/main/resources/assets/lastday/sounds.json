@@ -1,0 +1,11 @@
+{
+  "Reseting": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "lastday:reseting",
+        "stream": true
+      }
+    ]
+  }
+}

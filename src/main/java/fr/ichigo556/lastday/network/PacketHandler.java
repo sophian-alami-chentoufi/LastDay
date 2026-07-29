@@ -22,5 +22,11 @@ public class PacketHandler {
                 PacketTeleportLastDay.class,
                 1,
                 Side.SERVER);
+        INSTANCE.registerMessage(
+                PacketPlayLastDayMusic.Handler.class,
+                PacketPlayLastDayMusic.class,
+                2,
+                Side.CLIENT
+        );
     }
 }

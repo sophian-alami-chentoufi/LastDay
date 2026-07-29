@@ -30,6 +30,12 @@ public class LastDayData extends WorldSavedData {
     public long localisatorDeactivateTick = -1;
 
 
+    //gestion d'une boucle
+    public int time = 0;
+    public boolean lastDayEnded = false; //si la dimension est arrivé a son terme
+    public boolean finalMusicPlayed = false; // si reseting a été joué
+
+
 
 
     // Constructeurs obligatoires
@@ -64,6 +70,10 @@ public class LastDayData extends WorldSavedData {
         ruinedObservatoryGenerated = nbt.getBoolean("ruinedObservatoryGenerated");
 
         localisatorDeactivateTick = nbt.getLong("localisatorDeactivateTick");
+
+        time = nbt.getInteger("time");
+        lastDayEnded = nbt.getBoolean("lastDayEnded");
+        finalMusicPlayed = nbt.getBoolean("finalMusicPlayed");
 
         if (nbt.hasKey("localisatorX")) {
             activatedLocalisator = new BlockPos(
@@ -103,6 +113,10 @@ public class LastDayData extends WorldSavedData {
         compound.setBoolean("ruinedObservatoryGenerated", ruinedObservatoryGenerated);
 
         compound.setLong("localisatorDeactivateTick", localisatorDeactivateTick);
+
+        compound.setInteger("time", time);
+        compound.setBoolean("lastDayEnded", lastDayEnded);
+        compound.setBoolean("finalMusicPlayed", finalMusicPlayed);
 
         if (activatedLocalisator != null) {
             compound.setInteger("localisatorX", activatedLocalisator.getX());

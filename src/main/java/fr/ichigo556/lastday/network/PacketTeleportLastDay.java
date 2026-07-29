@@ -46,6 +46,11 @@ public class PacketTeleportLastDay implements IMessage {
 
             });
 
+
+
+
+            WorldServer lastDay = player.getServer().getWorld(LastDay.DIM_ID);
+
             return null;
         }
     }

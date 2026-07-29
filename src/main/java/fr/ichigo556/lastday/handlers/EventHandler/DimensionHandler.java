@@ -1,0 +1,146 @@
+package fr.ichigo556.lastday.handlers.EventHandler;
+
+import fr.ichigo556.lastday.dimension.WorldProviderLastDay;
+import fr.ichigo556.lastday.entity.MeteoriteEntity;
+import net.minecraft.entity.effect.EntityLightningBolt;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.gameevent.TickEvent;
+
+public class DimensionHandler {
+
+    public static int nbFlammes = 5; //Nombres de flammes par econdes
+
+    // ── Paramètres éclairs ───────────────────────────────────────────────────────
+    public static int LIGHTNING_FREQUENCY_MIN = 60;   // 3 secondes
+    public static int LIGHTNING_FREQUENCY_MAX = 120;  // 6 secondes
+    public static int LIGHTNING_COUNT_MIN = 1;
+    public static int LIGHTNING_COUNT_MAX = 4;
+    public static int LIGHTNING_RANGE = 40;
+    // ────────────────────────────────────────────────────────────────────────────
+
+
+    private long nextLightningTick = -1;
+    private long nextFireTick = -1;
+    private long nextMeteoriteTick = -1;
+
+    // Délai initial avant le premier déclenchement (en ticks)
+    public static int INITIAL_DELAY = 200; // 10 secondes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    //Event 2 : Incendies aléatoire autour du joueur
+    @SubscribeEvent
+    public void onServerTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        if (event.player.world.isRemote) return;
+        if (!(event.player.world.provider instanceof WorldProviderLastDay)) return;
+
+        EntityPlayer player = event.player;
+        long now = player.world.getTotalWorldTime();
+
+        if (nextFireTick == -1) {
+            nextFireTick = now + INITIAL_DELAY + player.world.rand.nextInt(100);
+            return;
+        }
+        if (now < nextFireTick) return;
+
+        // Planifie le prochain incendie
+        nextFireTick = now + 20 + player.world.rand.nextInt(60);
+
+        if (player.world.rand.nextInt(3) != 0) return;
+
+        for (int i = 0; i < nbFlammes; i++) {
+            int range = 50;
+            int x = (int) player.posX + player.world.rand.nextInt(range * 2) - range;
+            int z = (int) player.posZ + player.world.rand.nextInt(range * 2) - range;
+            BlockPos ground = player.world.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z));
+            if (player.world.isAirBlock(ground)) {
+                player.world.setBlockState(ground, Blocks.FIRE.getDefaultState(), 3);
+            }
+        }
+    }
+
+    //Event 3 : Eclaires aléatoire autour du joueur
+    @SubscribeEvent
+    public void onLightningStrike(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        if (event.player.world.isRemote) return;
+        if (!(event.player.world.provider instanceof WorldProviderLastDay)) return;
+
+        EntityPlayer player = event.player;
+        World world = player.world;
+        long now = world.getTotalWorldTime();
+
+        if (nextLightningTick == -1) {
+            nextLightningTick = now + INITIAL_DELAY + world.rand.nextInt(100);
+            return;
+        }
+        if (now < nextLightningTick) return;
+
+        // Planifie le prochain éclair
+        nextLightningTick = now + LIGHTNING_FREQUENCY_MIN + world.rand.nextInt(
+                LIGHTNING_FREQUENCY_MAX - LIGHTNING_FREQUENCY_MIN);
+
+        int count = LIGHTNING_COUNT_MIN + world.rand.nextInt(
+                LIGHTNING_COUNT_MAX - LIGHTNING_COUNT_MIN + 1);
+
+        for (int i = 0; i < count; i++) {
+            int x = (int) player.posX + world.rand.nextInt(LIGHTNING_RANGE * 2) - LIGHTNING_RANGE;
+            int z = (int) player.posZ + world.rand.nextInt(LIGHTNING_RANGE * 2) - LIGHTNING_RANGE;
+            BlockPos pos = world.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z));
+            world.addWeatherEffect(new EntityLightningBolt(world, pos.getX(), pos.getY(), pos.getZ(), false));
+        }
+    }
+
+    //Event 4 : Pluie de météorites
+    @SubscribeEvent
+    public void onMeteoriteSpawn(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        if (event.player.world.isRemote) return;
+        if (!(event.player.world.provider instanceof WorldProviderLastDay)) return;
+
+        EntityPlayer player = event.player;
+        World world = player.world;
+        long now = world.getTotalWorldTime();
+
+        if (nextMeteoriteTick == -1) {
+            nextMeteoriteTick = now + INITIAL_DELAY + world.rand.nextInt(100);
+            return;
+        }
+        if (now < nextMeteoriteTick) return;
+
+        // Planifie la prochaine vague
+        nextMeteoriteTick = now + MeteoriteEntity.FREQUENCY_MIN + world.rand.nextInt(
+                MeteoriteEntity.FREQUENCY_MAX - MeteoriteEntity.FREQUENCY_MIN);
+
+        if (world.rand.nextInt(2) != 0) return;
+
+        int count = MeteoriteEntity.COUNT_MIN + world.rand.nextInt(
+                MeteoriteEntity.COUNT_MAX - MeteoriteEntity.COUNT_MIN + 1);
+        int range = 30;
+
+        for (int i = 0; i < count; i++) {
+            double x = player.posX + world.rand.nextInt(range * 2) - range;
+            double z = player.posZ + world.rand.nextInt(range * 2) - range;
+            double y = player.posY + 60 + world.rand.nextInt(20);
+            world.spawnEntity(new MeteoriteEntity(world, x, y, z));
+        }
+    }
+}

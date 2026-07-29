@@ -1,0 +1,138 @@
+package fr.ichigo556.lastday.handlers.EventHandler;
+
+import fr.ichigo556.lastday.LastDay;
+import fr.ichigo556.lastday.blocks.BlockLocalisator;
+import fr.ichigo556.lastday.data.LastDayData;
+import fr.ichigo556.lastday.network.PacketHandler;
+import fr.ichigo556.lastday.network.PacketPlayLastDayMusic;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextFormatting;
+import net.minecraft.world.WorldServer;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.gameevent.TickEvent;
+
+import java.util.List;
+
+public class CheckHandler {
+
+
+
+
+
+
+
+    @SubscribeEvent
+    public void onWorldTick(TickEvent.WorldTickEvent event) {
+
+        if(event.phase != TickEvent.Phase.END)
+            return;
+
+        if(event.world.isRemote)
+            return;
+
+        if(event.world.provider.getDimension() != LastDay.DIM_ID)
+            return;
+
+        LastDayData data = LastDayData.get(event.world);
+
+        if(data.lastDayEnded)
+            return;
+
+        int worldTime = data.time;
+
+        // Dernière minute
+        if(worldTime >= 22300 && !data.finalMusicPlayed) {
+
+            data.finalMusicPlayed = true;
+            data.markDirty();
+
+            MinecraftServer server = event.world.getMinecraftServer();
+
+            for(EntityPlayerMP player : server.getPlayerList().getPlayers()) {
+
+                if(player.dimension != LastDay.DIM_ID)
+                    continue;
+
+                PacketHandler.INSTANCE.sendTo(
+                        new PacketPlayLastDayMusic(),
+                        player
+                );
+            }
+        }
+
+        // Fin de LastDay
+        if(worldTime < 24000){
+            data.time++;
+
+            if(data.time % 20 == 0) {
+                data.markDirty();
+            }
+            return;
+        }
+
+
+
+        data.lastDayEnded = true;
+        data.markDirty();
+
+        MinecraftServer server = event.world.getMinecraftServer();
+
+        WorldServer overworld = server.getWorld(0);
+
+        // Copie de la liste des joueurs
+        List<EntityPlayerMP> players = new java.util.ArrayList<>();
+
+        for(EntityPlayerMP player : server.getPlayerList().getPlayers()) {
+
+            if(player.dimension == LastDay.DIM_ID)
+                players.add(player);
+        }
+
+        // Téléportation
+        for(EntityPlayerMP player : players) {
+
+            player.changeDimension(
+                    0,
+                    new TeleporterSimple(overworld)
+            );
+
+            player.sendMessage(new TextComponentString(
+                    TextFormatting.RED + "The last day has ended."
+            ));
+        }
+    }
+
+
+
+
+    //Vérifie quand doit d'éteindre le Localisator
+    @SubscribeEvent
+    public void updateLocalisator(TickEvent.WorldTickEvent event) {
+
+        if (event.phase != TickEvent.Phase.END)
+            return;
+
+        if (event.world.isRemote)
+            return;
+
+        LastDayData data = LastDayData.get(event.world);
+
+        if (data.activatedLocalisator == null)
+            return;
+
+        if (event.world.getTotalWorldTime() < data.localisatorDeactivateTick)
+            return;
+
+        event.world.setBlockState(
+                data.activatedLocalisator,
+                event.world.getBlockState(data.activatedLocalisator)
+                        .withProperty(BlockLocalisator.ACTIVATED, false)
+        );
+
+        data.activatedLocalisator = null;
+        data.localisatorDeactivateTick = -1;
+        data.markDirty();
+    }
+}
