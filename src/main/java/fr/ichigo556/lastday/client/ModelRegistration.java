@@ -60,6 +60,24 @@ public class ModelRegistration {
                 )
         );
 
+        ModelLoader.setCustomModelResourceLocation(
+                ModItem.TIME_RESETER,
+                0,
+                new ModelResourceLocation(
+                        ModItem.TIME_RESETER.getRegistryName(),
+                        "inventory"
+                )
+        );
+
+        ModelLoader.setCustomModelResourceLocation(
+                ModItem.TIME_SKIPPER,
+                0,
+                new ModelResourceLocation(
+                        ModItem.TIME_SKIPPER.getRegistryName(),
+                        "inventory"
+                )
+        );
+
 
 
 
@@ -83,6 +101,8 @@ public class ModelRegistration {
                         "inventory"
                 )
         );
+
+
 
     }
 

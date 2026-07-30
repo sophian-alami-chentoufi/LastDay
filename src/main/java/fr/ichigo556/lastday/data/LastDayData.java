@@ -34,6 +34,7 @@ public class LastDayData extends WorldSavedData {
     public int time = 0;
     public boolean lastDayEnded = false; //si la dimension est arrivé a son terme
     public boolean finalMusicPlayed = false; // si reseting a été joué
+    public int boucle = 0; //Le numéro de la boucle
 
 
 
@@ -71,6 +72,7 @@ public class LastDayData extends WorldSavedData {
 
         localisatorDeactivateTick = nbt.getLong("localisatorDeactivateTick");
 
+        boucle = nbt.getInteger("boucle");
         time = nbt.getInteger("time");
         lastDayEnded = nbt.getBoolean("lastDayEnded");
         finalMusicPlayed = nbt.getBoolean("finalMusicPlayed");
@@ -114,6 +116,7 @@ public class LastDayData extends WorldSavedData {
 
         compound.setLong("localisatorDeactivateTick", localisatorDeactivateTick);
 
+        compound.setInteger("boucle", boucle);
         compound.setInteger("time", time);
         compound.setBoolean("lastDayEnded", lastDayEnded);
         compound.setBoolean("finalMusicPlayed", finalMusicPlayed);

@@ -15,6 +15,8 @@ public class ModItem {
     public static final Item STOP_STONE = new ItemStopStone();
     public static final Item SPACE_STONE = new ItemSpaceStone();
     public static final Item OBSERVATORY_TRIGGERER = new ItemObservatoryTriggerer();
+    public static final Item TIME_SKIPPER = new ItemTimeSkipper();
+    public static final Item TIME_RESETER = new ItemTimeReseter();
 
     @SubscribeEvent
     public static void registerItems(RegistryEvent.Register<Item> event) {
@@ -23,6 +25,8 @@ public class ModItem {
         event.getRegistry().register(STOP_STONE);
         event.getRegistry().register(SPACE_STONE);
         event.getRegistry().register(OBSERVATORY_TRIGGERER);
+        event.getRegistry().register(TIME_RESETER);
+        event.getRegistry().register(TIME_SKIPPER);
     }
 
 }

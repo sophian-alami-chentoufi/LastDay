@@ -3,5 +3,7 @@ item.slow_down_stone.name=Pierre de ralentissement
 item.stop_stone.name=Pierre d'arrêt
 item.space_stone.name=Pierre de l'espace
 item.observatory_triggerer.name=Déclencheur
+item.time_skipper.name=Accélérateur Temporelle
+item.time_reseter.name=Reinitialisateur Temporelle
 tile.time_changer.name=Compresseur Temporel
 tile.localisator.name=Localisateur

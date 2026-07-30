@@ -150,4 +150,126 @@ public class ItemsHandler {
 
 
 
+
+
+    @SubscribeEvent
+    public void onUseTimeReseter(PlayerInteractEvent.RightClickBlock event) {
+
+        if(event.getHand() != EnumHand.MAIN_HAND)
+            return;
+
+        if(event.getWorld().isRemote)
+            return;
+
+        if(event.getWorld().getBlockState(event.getPos()).getBlock() != ModBlocks.TIME_CHANGER)
+            return;
+
+        if(event.getItemStack().getItem() != ModItem.TIME_RESETER)
+            return;
+
+        WorldServer lastDay =
+                ((EntityPlayerMP) event.getEntityPlayer())
+                        .getServer()
+                        .getWorld(LastDay.DIM_ID);
+
+        LastDayData data = LastDayData.get(lastDay);
+
+        if(!data.lastDayEnded) {
+
+            event.getEntityPlayer().sendMessage(new TextComponentString(
+                    TextFormatting.RED +
+                            "The last cycle has not yet reached its end."
+            ));
+
+            event.setCanceled(true);
+            return;
+        }
+        if(data.boucle>=5){
+            event.getEntityPlayer().sendMessage(new TextComponentString(
+                    TextFormatting.DARK_RED +
+                            "Last Day has fallen silent forever.\n" +
+                            TextFormatting.GRAY +
+                            "No cycle remains to awaken."
+            ));
+
+            event.setCanceled(true);
+            return;
+        }
+
+        data.time = 0;
+        data.lastDayEnded = false;
+        data.finalMusicPlayed = false;
+        data.boucle++;
+        data.markDirty();
+
+        event.getEntityPlayer().sendMessage(new TextComponentString(
+                TextFormatting.GREEN +
+                        "A new cycle has begun."
+        ));
+
+        event.setCanceled(true);
+    }
+
+
+
+
+    @SubscribeEvent
+    public void onUseTimeSkipper(PlayerInteractEvent.RightClickItem event) {
+
+        if(event.getHand() != EnumHand.MAIN_HAND)
+            return;
+
+        if(event.getWorld().isRemote)
+            return;
+
+        if(event.getItemStack().getItem() != ModItem.TIME_SKIPPER)
+            return;
+
+        if(event.getEntityPlayer().dimension != LastDay.DIM_ID) {
+
+            event.getEntityPlayer().sendMessage(new TextComponentString(
+                    TextFormatting.RED +
+                            "The flow of time cannot be altered here."
+            ));
+
+            return;
+        }
+
+        LastDayData data = LastDayData.get(event.getWorld());
+
+        if(data.lastDayEnded) {
+
+            event.getEntityPlayer().sendMessage(new TextComponentString(
+                    TextFormatting.RED +
+                            "Time has already come to an end."
+            ));
+
+            return;
+        }
+
+        if(data.time >= 22200) {
+
+            event.getEntityPlayer().sendMessage(new TextComponentString(
+                    TextFormatting.GRAY +
+                            "The end is already near."
+            ));
+
+            return;
+        }
+
+        data.time = 22200;
+        data.markDirty();
+        event.getWorld().setWorldTime(22200);
+
+        event.getEntityPlayer().sendMessage(new TextComponentString(
+                TextFormatting.GOLD +
+                        "Time suddenly rushes toward its inevitable end..."
+        ));
+        event.getItemStack().shrink(1);
+    }
+
+
+
+
+
 }
