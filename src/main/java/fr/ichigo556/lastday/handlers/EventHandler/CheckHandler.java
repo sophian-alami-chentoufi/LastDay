@@ -6,6 +6,7 @@ import fr.ichigo556.lastday.data.LastDayData;
 import fr.ichigo556.lastday.init.ModItem;
 import fr.ichigo556.lastday.network.PacketHandler;
 import fr.ichigo556.lastday.network.PacketPlayLastDayMusic;
+import fr.ichigo556.lastday.network.PacketSyncLastDayTime;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
@@ -69,9 +70,17 @@ public class CheckHandler {
         // Fin de LastDay
         if(worldTime < 24000){
             data.time++;
-
             if(data.time % 20 == 0) {
                 data.markDirty();
+            }
+
+            MinecraftServer server = event.world.getMinecraftServer();
+            for(EntityPlayerMP player : server.getPlayerList().getPlayers()) {
+                if(player.dimension != LastDay.DIM_ID)
+                    continue;
+                PacketHandler.INSTANCE.sendTo(
+                        new PacketSyncLastDayTime(data.time),
+                        player);
             }
             return;
         }

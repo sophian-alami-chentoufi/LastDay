@@ -31,8 +31,6 @@ public class PacketTeleportLastDay implements IMessage {
         @Override
         public IMessage onMessage(PacketTeleportLastDay message, MessageContext ctx) {
 
-            LastDayData data = LastDayData.get(ctx.getServerHandler().player.world);
-
             EntityPlayerMP player = ctx.getServerHandler().player;
 
             player.getServerWorld().addScheduledTask(() -> {
@@ -45,11 +43,6 @@ public class PacketTeleportLastDay implements IMessage {
                         new TeleporterSimple(world));
 
             });
-
-
-
-
-            WorldServer lastDay = player.getServer().getWorld(LastDay.DIM_ID);
 
             return null;
         }

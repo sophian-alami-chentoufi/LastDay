@@ -57,7 +57,7 @@ public class ItemsHandler {
 
         int x = overworldData.observatoryPos.getX()+16;
         int z = overworldData.observatoryPos.getZ()+18;
-        int y = 100;
+        int y = -1;
         for(int i = 0; i<256; i++){
             BlockPos checkPos = new BlockPos(x,i,z);
             if (event.getWorld().getBlockState(checkPos).getBlock() == ModBlocks.LOCALISATOR) {
@@ -65,6 +65,10 @@ public class ItemsHandler {
                 break;
             }
         }
+        if (y == -1) {
+            return;
+        }
+
         BlockPos localisatorPos = new BlockPos(x,y,z);
         //Trouver la pos du localisator
         event.getWorld().setBlockState(
@@ -100,7 +104,7 @@ public class ItemsHandler {
 
         // Le joueur doit tenir l'Observatory Triggerer
         if(event.getItemStack().getItem() != ModItem.OBSERVATORY_TRIGGERER){
-            event.getEntityPlayer().sendMessage(new TextComponentString("The Observatory Triggerer must be kept"));
+            event.getEntityPlayer().sendMessage(new TextComponentString("The Time Changer tried to activate but failed."));
             return;
         }
 
@@ -259,7 +263,6 @@ public class ItemsHandler {
 
         data.time = 22200;
         data.markDirty();
-        event.getWorld().setWorldTime(22200);
 
         event.getEntityPlayer().sendMessage(new TextComponentString(
                 TextFormatting.GOLD +

@@ -120,4 +120,21 @@ public class WorldProviderLastDay extends WorldProvider {
     public int getRespawnDimension(net.minecraft.entity.player.EntityPlayerMP player) {
         return 0; // Overworld
     }
+
+    @Override
+    public float calculateCelestialAngle(long worldTime, float partialTicks) {
+        long time = this.world.isRemote
+                ? fr.ichigo556.lastday.client.ClientLastDayTime.time
+                : fr.ichigo556.lastday.data.LastDayData.get(this.world).time;
+
+        int i = (int) (time % 24000L);
+        float f = ((float) i + partialTicks) / 24000.0F - 0.25F;
+
+        if (f < 0.0F) ++f;
+        if (f > 1.0F) --f;
+
+        float f1 = 1.0F - (float) ((Math.cos((double) f * Math.PI) + 1.0D) / 2.0D);
+        f = f + (f1 - f) / 3.0F;
+        return f;
+    }
 }
