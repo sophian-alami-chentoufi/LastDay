@@ -1,5 +1,6 @@
 package fr.ichigo556.lastday.handlers.EventHandler;
 
+import fr.ichigo556.lastday.LastDay;
 import fr.ichigo556.lastday.data.LastDayData;
 import fr.ichigo556.lastday.init.ModItem;
 import net.minecraft.block.Block;
@@ -123,6 +124,8 @@ public class StonesHandler {
 
         if(player.world.isRemote)
             return;
+
+        if(event.toDim== LastDay.DIM_ID) return;
 
         ItemStack stack = new ItemStack(ModItem.SPACE_STONE);
 

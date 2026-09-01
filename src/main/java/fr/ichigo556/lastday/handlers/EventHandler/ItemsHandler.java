@@ -7,7 +7,9 @@ import fr.ichigo556.lastday.init.ModBlocks;
 import fr.ichigo556.lastday.init.ModItem;
 import fr.ichigo556.lastday.network.PacketHandler;
 import fr.ichigo556.lastday.network.PacketStartTimeChanger;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
@@ -78,6 +80,78 @@ public class ItemsHandler {
         );
 
         currentWorldData.activatedLocalisator = localisatorPos;
+        currentWorldData.localisatorDeactivateTick = event.getWorld().getTotalWorldTime() + 100;
+        currentWorldData.markDirty();
+
+
+
+
+
+
+
+
+
+        if (event.getEntityPlayer().dimension != LastDay.DIM_ID)
+            return;
+
+        BlockPos eternalPlacePos = overworldData.eternalPlacePos;
+
+        if (eternalPlacePos == null) {
+            event.getEntityPlayer().sendMessage(
+                    new TextComponentString(
+                            TextFormatting.RED +
+                                    "No Eternal Place coordinates were found."
+                    )
+            );
+            return;
+        }
+
+        event.getEntityPlayer().sendMessage(
+                new TextComponentString(
+                        TextFormatting.DARK_AQUA + "Unknown coordinates detected:\n" +
+                                TextFormatting.GRAY + "  X: " + TextFormatting.GOLD + eternalPlacePos.getX() +
+                                TextFormatting.GRAY + "  Y: " + TextFormatting.GOLD + "???" +
+                                TextFormatting.GRAY + "  Z: " + TextFormatting.GOLD + eternalPlacePos.getZ()
+                )
+        );
+
+        // boucle vit sur l'instance LastDay, pas Overworld
+        LastDayData lastDayData = LastDayData.get(event.getWorld());
+        int boucle = lastDayData.boucle;
+
+        int x2;
+        int z2;
+
+        if (boucle == 0 || boucle == 5) {
+            x2 = eternalPlacePos.getX() + 11 /* offset X structure taille A */;
+            z2 = eternalPlacePos.getZ() + 10/* offset Z structure taille A */;
+        } else {
+            x2 = eternalPlacePos.getX() + 27 /* offset X structure taille B */;
+            z2 = eternalPlacePos.getZ() + 15 /* offset Z structure taille B */;
+        }
+
+        int y2 = -1;
+        for (int i = 0; i < 256; i++) {
+            BlockPos checkPos = new BlockPos(x2, i, z2);
+            if (event.getWorld().getBlockState(checkPos).getBlock() == ModBlocks.LOCALISATOR) {
+                y2 = i;
+                break;
+            }
+        }
+
+        if (y2 == -1) {
+            return;
+        }
+
+        BlockPos localisatorEternalPlacePos = new BlockPos(x2, y2, z2);
+
+        event.getWorld().setBlockState(
+                localisatorEternalPlacePos,
+                event.getWorld().getBlockState(localisatorEternalPlacePos)
+                        .withProperty(BlockLocalisator.ACTIVATED, true)
+        );
+
+        currentWorldData.activatedLocalisator = localisatorEternalPlacePos;
         currentWorldData.localisatorDeactivateTick = event.getWorld().getTotalWorldTime() + 100;
         currentWorldData.markDirty();
     }
@@ -203,8 +277,17 @@ public class ItemsHandler {
         data.time = 0;
         data.lastDayEnded = false;
         data.finalMusicPlayed = false;
+
         data.boucle++;
+
         data.markDirty();
+
+        // eternalPlaceGenerated vit sur l'instance Overworld, pas LastDay
+        WorldServer overworld = event.getEntityPlayer().getServer().getWorld(0);
+        LastDayData overworldData = LastDayData.get(overworld);
+        overworldData.eternalPlaceGenerated = false;
+        overworldData.trial3Solved = false;
+        overworldData.markDirty();
 
         event.getEntityPlayer().sendMessage(new TextComponentString(
                 TextFormatting.GREEN +
@@ -269,6 +352,13 @@ public class ItemsHandler {
                         "Time suddenly rushes toward its inevitable end..."
         ));
         event.getItemStack().shrink(1);
+
+
+        //Dont de la stone a la fin de l'épreuve
+        if(data.boucle==0 || data.boucle==5) return;
+        EntityPlayer player = event.getEntityPlayer();
+        ItemStack stack = TrialZoneHandler.getStone(data.boucle);
+        player.addItemStackToInventory(stack);
     }
 
 

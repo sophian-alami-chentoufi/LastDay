@@ -21,6 +21,7 @@ public class LastDayData extends WorldSavedData {
     //AncientObservatory
     public BlockPos observatoryPos = null;
     public boolean observatoryGenerated = false;
+    public boolean trial3Solved = false; // évite que la réparation périodique ne restaure les 2 blocs cassés par l'épreuve 3
 
     //AncientObservatory ruins
     public boolean ruinedObservatoryGenerated = false;
@@ -34,7 +35,21 @@ public class LastDayData extends WorldSavedData {
     public int time = 0;
     public boolean lastDayEnded = false; //si la dimension est arrivé a son terme
     public boolean finalMusicPlayed = false; // si reseting a été joué
-    public int boucle = 0; //Le numéro de la boucle
+    public int boucle = 4; //Le numéro de la boucle
+
+
+    //gestion de la structure Eternal Place
+    public BlockPos eternalPlacePos;
+    public boolean eternalPlaceGenerated = false;
+
+
+
+    // Joueurs actuellement dans la zone d'épreuve de eternal_place_1
+    public Set<UUID> playersInTrial1 = new HashSet<>();
+    // Joueurs actuellement dans la zone d'épreuve de eternal_place_2
+    public Set<UUID> playersInTrial2 = new HashSet<>();
+
+
 
 
 
@@ -92,6 +107,32 @@ public class LastDayData extends WorldSavedData {
                     nbt.getInteger("observatoryZ"));
         }
 
+        if (nbt.hasKey("EternalPlacePos")) {
+            eternalPlacePos = BlockPos.fromLong(
+                    nbt.getLong("EternalPlacePos")
+            );
+        }
+
+        eternalPlaceGenerated = nbt.getBoolean("EternalPlaceGenerated");
+
+
+
+
+        playersInTrial1.clear();
+        NBTTagList list2 = nbt.getTagList("playersInTrial1", 8);
+        for(int i = 0; i < list2.tagCount(); i++){
+            String id = list2.getStringTagAt(i);
+            playersInTrial1.add(UUID.fromString(id));
+        }
+        playersInTrial2.clear();
+        NBTTagList list3 = nbt.getTagList("playersInTrial2", 8);
+        for(int i = 0; i < list3.tagCount(); i++){
+            String id = list3.getStringTagAt(i);
+            playersInTrial2.add(UUID.fromString(id));
+        }
+
+        trial3Solved = nbt.getBoolean("Trial3Solved");
+
     }
 
 
@@ -134,6 +175,31 @@ public class LastDayData extends WorldSavedData {
             compound.setInteger("observatoryY", observatoryPos.getY());
             compound.setInteger("observatoryZ", observatoryPos.getZ());
         }
+
+        if (eternalPlacePos != null) {
+            compound.setLong("EternalPlacePos", eternalPlacePos.toLong());
+        }
+
+        compound.setBoolean("EternalPlaceGenerated", eternalPlaceGenerated);
+
+
+
+
+
+        NBTTagList list2 = new NBTTagList();
+        for(UUID uuid : playersInTrial1){
+            list2.appendTag(new NBTTagString(uuid.toString()));
+        }
+        compound.setTag("playersInTrial1", list2);
+        NBTTagList list3 = new NBTTagList();
+        for(UUID uuid : playersInTrial2){
+            list3.appendTag(new NBTTagString(uuid.toString()));
+        }
+        compound.setTag("playersInTrial2", list3);
+
+
+
+        compound.setBoolean("Trial3Solved", trial3Solved);
 
         return compound;
 
