@@ -74,16 +74,4 @@ public class EternalPlaceGenerator {
             entity.setDead();
         }
     }
-
-    public static void repair(WorldServer world, BlockPos pos, int boucle, boolean trial3Solved) {
-
-        generate(world, pos, boucle);
-
-        if (boucle == 3 && trial3Solved) {
-            BlockPos block1 = new BlockPos(pos.getX() + 17, pos.getY() + 1, pos.getZ() + 12);
-            BlockPos block2 = new BlockPos(pos.getX() + 17, pos.getY() + 2, pos.getZ() + 12);
-            world.setBlockToAir(block1);
-            world.setBlockToAir(block2);
-        }
-    }
 }

@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "AB ",
-    "CD ",
-    "   "
+    " B ",
+    "AEC",
+    " D "
   ],
   "key": {
     "A": {
@@ -17,6 +17,9 @@
     },
     "D": {
       "item": "lastday:space_stone"
+    },
+    "E": {
+      "item": "minecraft:stick"
     }
   },
   "result": {

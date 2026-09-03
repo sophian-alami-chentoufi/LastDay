@@ -7,8 +7,11 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.MobEffects;
+import net.minecraft.init.SoundEvents;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.SoundEvent;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
@@ -46,6 +49,8 @@ public class TrialZoneHandler {
         if (event.player.dimension != LastDay.DIM_ID)
             return;
 
+        processPendingTrial4Teleport((EntityPlayerMP) event.player);
+
         LastDayData lastDayData = LastDayData.get(event.player.world);
         int boucle = lastDayData.boucle;
 
@@ -64,7 +69,6 @@ public class TrialZoneHandler {
             case 2:
                 handleTrial2(event.player, eternalPlacePos);
                 break;
-            // case 3 : pas d'effet permanent, géré par onPlayerDeath
             case 4:
                 handleTrial4((EntityPlayerMP) event.player, eternalPlacePos);
                 break;
@@ -107,11 +111,27 @@ public class TrialZoneHandler {
                     false,
                     false
             ));
+            player.addPotionEffect(new PotionEffect(
+                    MobEffects.NIGHT_VISION,
+                    Integer.MAX_VALUE,
+                    1,
+                    false,
+                    false
+            ));
+            player.world.playSound(
+                    null,
+                    player.getPosition(),
+                    SoundEvents.BLOCK_BREWING_STAND_BREW,
+                    SoundCategory.PLAYERS,
+                    5.0F,
+                    1.0F
+            );
         }
         else if (!isInside && wasInside) {
             data.playersInTrial1.remove(uuid);
             data.markDirty();
             player.removePotionEffect(MobEffects.SPEED);
+            player.removePotionEffect(MobEffects.NIGHT_VISION);
         }
     }
 
@@ -156,10 +176,19 @@ public class TrialZoneHandler {
             player.addPotionEffect(new PotionEffect(
                     MobEffects.SLOWNESS,
                     Integer.MAX_VALUE,
-                    2,
+                    3,
                     false,
                     false
             ));
+
+            player.world.playSound(
+                    null,
+                    player.getPosition(),
+                    SoundEvents.ENTITY_ELDER_GUARDIAN_CURSE,
+                    SoundCategory.PLAYERS,
+                    5.0F,
+                    1.0F
+            );
         }
         else if (!isInside && wasInside) {
             data.playersInTrial2.remove(uuid);
@@ -277,6 +306,9 @@ public class TrialZoneHandler {
     // ── Épreuve 4 : 3 portes ──────────────────────────────────
     private void handleTrial4(EntityPlayerMP player, BlockPos eternalPlacePos) {
 
+        if (pendingTrial4Teleport.containsKey(player.getUniqueID()))
+            return; // téléportation déjà programmée, on ignore les zones
+
         AxisAlignedBB doorLeft = new AxisAlignedBB(
                 eternalPlacePos.getX() + /* offset X min porte gauche */ 8,
                 eternalPlacePos.getY() /* offset Y min */,
@@ -321,13 +353,30 @@ public class TrialZoneHandler {
                 eternalPlacePos.getZ() + /* offset Z chambre finale */ 12
         );
 
+
         Vec3d playerPos = player.getPositionVector();
 
         if (doorFront.contains(playerPos) || doorRight.contains(playerPos)) {
-            teleportPlayer(player, structureEntrance);
+            startDelayedTeleport(player, structureEntrance);
+            player.world.playSound(
+                    null,
+                    player.getPosition(),
+                    SoundEvents.BLOCK_COMPARATOR_CLICK,
+                    SoundCategory.PLAYERS,
+                    5.0F,
+                    1.0F
+            );
         }
         else if (doorLeft.contains(playerPos)) {
-            teleportPlayer(player, eternalPlaceChamber);
+            startDelayedTeleport(player, eternalPlaceChamber);
+            player.world.playSound(
+                    null,
+                    player.getPosition(),
+                    SoundEvents.BLOCK_COMPARATOR_CLICK,
+                    SoundCategory.PLAYERS,
+                    5.0F,
+                    1.0F
+            );
         }
     }
 
@@ -339,5 +388,43 @@ public class TrialZoneHandler {
                 player.rotationYaw,
                 player.rotationPitch
         );
+    }
+
+    private final Map<UUID, PendingTeleport> pendingTrial4Teleport = new HashMap<>();
+
+    private static class PendingTeleport {
+        final BlockPos target;
+        int ticksLeft;
+        PendingTeleport(BlockPos target, int ticksLeft) {
+            this.target = target;
+            this.ticksLeft = ticksLeft;
+        }
+    }
+
+    private void processPendingTrial4Teleport(EntityPlayerMP player) {
+        UUID uuid = player.getUniqueID();
+        PendingTeleport pending = pendingTrial4Teleport.get(uuid);
+        if (pending == null)
+            return;
+
+        pending.ticksLeft--;
+        if (pending.ticksLeft <= 0) {
+            pendingTrial4Teleport.remove(uuid);
+            teleportPlayer(player, pending.target);
+            player.world.playSound(
+                    null,
+                    player.getPosition(),
+                    SoundEvents.ENTITY_ELDER_GUARDIAN_CURSE,
+                    SoundCategory.PLAYERS,
+                    5.0F,
+                    1.0F
+            );
+        }
+    }
+
+    private void startDelayedTeleport(EntityPlayerMP player, BlockPos target) {
+        pendingTrial4Teleport.put(player.getUniqueID(), new PendingTeleport(target, 40));
+        player.addPotionEffect(new PotionEffect(MobEffects.BLINDNESS, 60, 0, false, false));
+        player.addPotionEffect(new PotionEffect(MobEffects.SLOWNESS, 40, 9, false, false));
     }
 }

@@ -1,5 +1,6 @@
 package fr.ichigo556.lastday;
 
+import fr.ichigo556.lastday.command.CommandLastDay;
 import fr.ichigo556.lastday.dimension.ModDimensions;
 import fr.ichigo556.lastday.entity.EntityRegisters;
 import fr.ichigo556.lastday.handlers.EventHandler.ClientEventHandler;
@@ -9,6 +10,7 @@ import net.minecraftforge.fml.common.Mod.EventHandler;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import org.apache.logging.log4j.Logger;
 
 @Mod(modid = LastDay.MODID, name = LastDay.NAME, version = LastDay.VERSION)
@@ -26,12 +28,18 @@ public class LastDay
 
     @Mod.Instance
     public static LastDay instance;
-    private static Logger logger;
+    public static Logger logger;
 
     @EventHandler
     public void preInit(FMLPreInitializationEvent event)
     {
         logger = event.getModLog();
+    }
+
+    //Handler pour gérer les commandes
+    @EventHandler
+    public void serverStarting(FMLServerStartingEvent event) {
+        event.registerServerCommand(new CommandLastDay());
     }
 
     @EventHandler

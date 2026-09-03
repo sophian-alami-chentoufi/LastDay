@@ -35,12 +35,14 @@ public class LastDayData extends WorldSavedData {
     public int time = 0;
     public boolean lastDayEnded = false; //si la dimension est arrivé a son terme
     public boolean finalMusicPlayed = false; // si reseting a été joué
-    public int boucle = 4; //Le numéro de la boucle
+    public int boucle = 0; //Le numéro de la boucle
 
 
     //gestion de la structure Eternal Place
     public BlockPos eternalPlacePos;
     public boolean eternalPlaceGenerated = false;
+
+    public boolean twoMinutesWarningPlayed = false;
 
 
 
@@ -133,6 +135,8 @@ public class LastDayData extends WorldSavedData {
 
         trial3Solved = nbt.getBoolean("Trial3Solved");
 
+        twoMinutesWarningPlayed = nbt.getBoolean("twoMinutesWarningPlayed");
+
     }
 
 
@@ -200,6 +204,9 @@ public class LastDayData extends WorldSavedData {
 
 
         compound.setBoolean("Trial3Solved", trial3Solved);
+
+        compound.setBoolean("twoMinutesWarningPlayed", twoMinutesWarningPlayed);
+
 
         return compound;
 

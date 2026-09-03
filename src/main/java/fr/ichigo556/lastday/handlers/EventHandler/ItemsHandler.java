@@ -277,6 +277,7 @@ public class ItemsHandler {
         data.time = 0;
         data.lastDayEnded = false;
         data.finalMusicPlayed = false;
+        data.twoMinutesWarningPlayed = false;
 
         data.boucle++;
 
