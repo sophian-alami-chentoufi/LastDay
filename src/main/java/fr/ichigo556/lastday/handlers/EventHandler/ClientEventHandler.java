@@ -76,6 +76,7 @@ public class ClientEventHandler {
         TimeChangerAnimation.update();
     }
 
+
     public static void register(){
         MinecraftForge.EVENT_BUS.register(new ClientEventHandler());
     }

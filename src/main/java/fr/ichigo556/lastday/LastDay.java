@@ -34,6 +34,9 @@ public class LastDay
     public void preInit(FMLPreInitializationEvent event)
     {
         logger = event.getModLog();
+        if (event.getSide().isClient()) {
+            proxy.registerEntityRenders();
+        }
     }
 
     //Handler pour gérer les commandes

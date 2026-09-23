@@ -14,5 +14,14 @@ public class EntityRegisters {
                 LastDay.instance,
                 64, 1, false
         );
+
+        EntityRegistry.registerModEntity(
+                new ResourceLocation(LastDay.MODID, "last_entity"),
+                LastEntity.class,
+                "last_entity",
+                2,
+                LastDay.instance,
+                160, 1, false
+        );
     }
 }

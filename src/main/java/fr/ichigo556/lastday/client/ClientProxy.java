@@ -1,10 +1,15 @@
 package fr.ichigo556.lastday.client;
 
 import fr.ichigo556.lastday.CommonProxy;
+import fr.ichigo556.lastday.entity.LastEntity;
 import fr.ichigo556.lastday.network.*;
+import net.minecraftforge.fml.client.registry.RenderingRegistry;
 import net.minecraftforge.fml.relauncher.Side;
 
 public class ClientProxy extends CommonProxy {
+
+    public static boolean renderRegistered = false;
+
     @Override
     public void registerMessages() {
         PacketHandler.INSTANCE.registerMessage(
@@ -30,5 +35,14 @@ public class ClientProxy extends CommonProxy {
                 PacketSyncLastDayTime.class,
                 3,
                 Side.CLIENT);
+    }
+
+    @Override
+    public void registerEntityRenders() {
+        RenderingRegistry.registerEntityRenderingHandler(
+                LastEntity.class,
+                RenderLastEntity::new
+        );
+        renderRegistered = true;
     }
 }

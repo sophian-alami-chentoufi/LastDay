@@ -29,4 +29,6 @@ public class CommonProxy {
                 3,
                 Side.CLIENT);
     }
+
+    public void registerEntityRenders() {}
 }
