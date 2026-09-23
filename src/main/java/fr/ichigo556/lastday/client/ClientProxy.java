@@ -35,6 +35,12 @@ public class ClientProxy extends CommonProxy {
                 PacketSyncLastDayTime.class,
                 3,
                 Side.CLIENT);
+
+        PacketHandler.INSTANCE.registerMessage(
+                ClientPacketPlayBossMusicHandler.class,
+                PacketPlayBossMusic.class,
+                4,
+                Side.CLIENT);
     }
 
     @Override

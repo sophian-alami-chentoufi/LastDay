@@ -14,5 +14,6 @@ public class EventHandlerLastDay {
         MinecraftForge.EVENT_BUS.register(new StructuresHandler());
         MinecraftForge.EVENT_BUS.register(new TrialZoneHandler());
         MinecraftForge.EVENT_BUS.register(new StructureProtectionHandler());
+        MinecraftForge.EVENT_BUS.register(new BossHandler());
     }
 }

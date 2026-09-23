@@ -262,7 +262,7 @@ public class ItemsHandler {
             event.setCanceled(true);
             return;
         }
-        if(data.boucle>=5){
+        if(data.trial5Won){
             event.getEntityPlayer().sendMessage(new TextComponentString(
                     TextFormatting.DARK_RED +
                             "Last Day has fallen silent forever.\n" +
@@ -345,13 +345,19 @@ public class ItemsHandler {
             return;
         }
 
-        data.time = 22200;
+        if (data.boucle == 5) {
+            data.time = 21840;
+            event.getEntityPlayer().sendMessage(new TextComponentString(
+                    TextFormatting.RED + "The TRUE end incoming"
+            ));
+        } else {
+            data.time = 22200;
+            event.getEntityPlayer().sendMessage(new TextComponentString(
+                    TextFormatting.GOLD +
+                            "Time suddenly rushes toward its inevitable end..."
+            ));
+        }
         data.markDirty();
-
-        event.getEntityPlayer().sendMessage(new TextComponentString(
-                TextFormatting.GOLD +
-                        "Time suddenly rushes toward its inevitable end..."
-        ));
         event.getItemStack().shrink(1);
 
 

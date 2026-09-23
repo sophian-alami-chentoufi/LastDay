@@ -9,11 +9,14 @@ public class ModSounds {
 
     public static final ResourceLocation RESETING_LINK = new ResourceLocation("lastday", "reseting");
     public static final SoundEvent RESETING = new SoundEvent(RESETING_LINK).setRegistryName("reseting");
+    public static final ResourceLocation BOSS_MUSIC_LINK = new ResourceLocation("lastday", "last_entity_theme");
+    public static final SoundEvent BOSS_MUSIC = new SoundEvent(BOSS_MUSIC_LINK).setRegistryName("last_entity_theme");
 
 
     @SubscribeEvent
     public static void registerSounds(RegistryEvent.Register<SoundEvent> event) {
         event.getRegistry().register(ModSounds.RESETING);
+        event.getRegistry().register(ModSounds.BOSS_MUSIC);
     }
 
 }

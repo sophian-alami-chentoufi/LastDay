@@ -28,6 +28,12 @@ public class CommonProxy {
                 PacketSyncLastDayTime.class,
                 3,
                 Side.CLIENT);
+
+        PacketHandler.INSTANCE.registerMessage(
+                NoOpBossMusicHandler.class,
+                PacketPlayBossMusic.class,
+                4,
+                Side.CLIENT);
     }
 
     public void registerEntityRenders() {}

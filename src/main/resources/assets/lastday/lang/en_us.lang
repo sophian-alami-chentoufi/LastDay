@@ -8,3 +8,4 @@ item.time_reseter.name=Time Resetter
 item.observatory_triggerer.name=Observatory Triggerer
 tile.time_changer.name=Time Changer
 tile.localisator.name=Localisator
+item.time_controller.name=Time Controller

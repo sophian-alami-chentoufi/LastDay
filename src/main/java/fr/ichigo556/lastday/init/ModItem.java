@@ -17,6 +17,7 @@ public class ModItem {
     public static final Item OBSERVATORY_TRIGGERER = new ItemObservatoryTriggerer();
     public static final Item TIME_SKIPPER = new ItemTimeSkipper();
     public static final Item TIME_RESETER = new ItemTimeReseter();
+    public static final Item TIME_CONTROLLER = new ItemTimeController();
 
     @SubscribeEvent
     public static void registerItems(RegistryEvent.Register<Item> event) {
@@ -27,6 +28,7 @@ public class ModItem {
         event.getRegistry().register(OBSERVATORY_TRIGGERER);
         event.getRegistry().register(TIME_RESETER);
         event.getRegistry().register(TIME_SKIPPER);
+        event.getRegistry().register(TIME_CONTROLLER);
     }
 
 }

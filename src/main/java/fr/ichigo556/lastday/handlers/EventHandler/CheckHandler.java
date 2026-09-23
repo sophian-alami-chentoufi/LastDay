@@ -72,23 +72,22 @@ public class CheckHandler {
             }
         }
 
-        // Dernière minute
+        // Dernière minute : musique reseting, sauf en boucle 5 (gérée par le boss)
         if(worldTime >= 22300 && !data.finalMusicPlayed) {
 
             data.finalMusicPlayed = true;
             data.markDirty();
 
-            MinecraftServer server = event.world.getMinecraftServer();
-
-            for(EntityPlayerMP player : server.getPlayerList().getPlayers()) {
-
-                if(player.dimension != LastDay.DIM_ID)
-                    continue;
-
-                PacketHandler.INSTANCE.sendTo(
-                        new PacketPlayLastDayMusic(),
-                        player
-                );
+            if (data.boucle != 5) {
+                MinecraftServer server = event.world.getMinecraftServer();
+                for(EntityPlayerMP player : server.getPlayerList().getPlayers()) {
+                    if(player.dimension != LastDay.DIM_ID)
+                        continue;
+                    PacketHandler.INSTANCE.sendTo(
+                            new PacketPlayLastDayMusic(),
+                            player
+                    );
+                }
             }
         }
 
@@ -110,35 +109,46 @@ public class CheckHandler {
             return;
         }
 
-
-
         data.lastDayEnded = true;
         data.markDirty();
 
         MinecraftServer server = event.world.getMinecraftServer();
-
         WorldServer overworld = server.getWorld(0);
+        WorldServer lastDayWorld = (WorldServer) event.world;
 
-        // Copie de la liste des joueurs
+        if (data.bossActive) {
+            if (BossHandler.INSTANCE != null) {
+                BossHandler.INSTANCE.beginDeathSequence(lastDayWorld, data);
+            }
+            return;
+        }
+
         List<EntityPlayerMP> players = new java.util.ArrayList<>();
-
         for(EntityPlayerMP player : server.getPlayerList().getPlayers()) {
-
             if(player.dimension == LastDay.DIM_ID)
                 players.add(player);
         }
 
-        // Téléportation
         for(EntityPlayerMP player : players) {
 
-            player.changeDimension(
-                    0,
-                    new TeleporterSimple(overworld)
-            );
+            player.changeDimension(0, new TeleporterSimple(overworld));
 
-            player.sendMessage(new TextComponentString(
-                    TextFormatting.RED + "The last day has ended."
-            ));
+            if (data.trial5Failed) {
+                ItemStack skipper = new ItemStack(ModItem.TIME_SKIPPER);
+                if (!player.inventory.hasItemStack(skipper)) {
+                    player.addItemStackToInventory(skipper);
+                }
+                player.sendMessage(new TextComponentString(
+                        TextFormatting.DARK_RED + "Encounter FAILURE"
+                ));
+                player.sendMessage(new TextComponentString(
+                        TextFormatting.GRAY + "The phenomenon gives you a chance, try again the next day..."
+                ));
+            } else {
+                player.sendMessage(new TextComponentString(
+                        TextFormatting.RED + "The last day has ended."
+                ));
+            }
         }
     }
 

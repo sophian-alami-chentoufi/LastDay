@@ -44,6 +44,10 @@ public class LastDayData extends WorldSavedData {
 
     public boolean twoMinutesWarningPlayed = false;
 
+    public boolean bossActive = false;      // le boss est actuellement présent/en combat
+    public boolean trial5Failed = false;    // l'invocation a échoué ce cycle (retry possible sans incrémenter boucle)
+    public boolean trial5Won = false;       // le combat a été gagné : plus jamais réinitialisable
+
 
 
     // Joueurs actuellement dans la zone d'épreuve de eternal_place_1
@@ -137,6 +141,10 @@ public class LastDayData extends WorldSavedData {
 
         twoMinutesWarningPlayed = nbt.getBoolean("twoMinutesWarningPlayed");
 
+        bossActive = nbt.getBoolean("bossActive");
+        trial5Failed = nbt.getBoolean("trial5Failed");
+        trial5Won = nbt.getBoolean("trial5Won");
+
     }
 
 
@@ -206,6 +214,10 @@ public class LastDayData extends WorldSavedData {
         compound.setBoolean("Trial3Solved", trial3Solved);
 
         compound.setBoolean("twoMinutesWarningPlayed", twoMinutesWarningPlayed);
+
+        compound.setBoolean("bossActive", bossActive);
+        compound.setBoolean("trial5Failed", trial5Failed);
+        compound.setBoolean("trial5Won", trial5Won);
 
 
         return compound;

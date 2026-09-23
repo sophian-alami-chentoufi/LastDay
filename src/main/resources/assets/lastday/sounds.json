@@ -7,5 +7,11 @@
         "stream": true
       }
     ]
+  },
+  "last_entity_theme": {
+    "category": "music",
+    "sounds": [
+      { "name": "lastday:last_entity_theme", "stream": true }
+    ]
   }
 }

@@ -78,6 +78,15 @@ public class ModelRegistration {
                 )
         );
 
+        ModelLoader.setCustomModelResourceLocation(
+                ModItem.TIME_CONTROLLER,
+                0,
+                new ModelResourceLocation(
+                        ModItem.TIME_CONTROLLER.getRegistryName(),
+                        "inventory"
+                )
+        );
+
 
 
 

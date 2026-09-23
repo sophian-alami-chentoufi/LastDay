@@ -7,3 +7,4 @@ item.time_skipper.name=Accélérateur Temporelle
 item.time_reseter.name=Reinitialisateur Temporelle
 tile.time_changer.name=Compresseur Temporel
 tile.localisator.name=Localisateur
+item.time_controller.name=Contrôleur Temporelle
