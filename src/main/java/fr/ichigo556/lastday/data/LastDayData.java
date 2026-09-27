@@ -35,7 +35,7 @@ public class LastDayData extends WorldSavedData {
     public int time = 0;
     public boolean lastDayEnded = false; //si la dimension est arrivé a son terme
     public boolean finalMusicPlayed = false; // si reseting a été joué
-    public int boucle = 0; //Le numéro de la boucle
+    public int boucle = 5; //Le numéro de la boucle
 
 
     //gestion de la structure Eternal Place

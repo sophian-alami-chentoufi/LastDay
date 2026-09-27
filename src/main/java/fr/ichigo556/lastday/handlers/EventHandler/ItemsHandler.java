@@ -7,10 +7,13 @@ import fr.ichigo556.lastday.init.ModBlocks;
 import fr.ichigo556.lastday.init.ModItem;
 import fr.ichigo556.lastday.network.PacketHandler;
 import fr.ichigo556.lastday.network.PacketStartTimeChanger;
+import ibxm.Player;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.SoundEvents;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumHand;
+import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
@@ -279,7 +282,12 @@ public class ItemsHandler {
         data.finalMusicPlayed = false;
         data.twoMinutesWarningPlayed = false;
 
-        data.boucle++;
+        if (data.trial5Failed) {
+            // Retry : la boucle reste à 5, on efface juste l'échec précédent
+            data.trial5Failed = false;
+        } else {
+            data.boucle++;
+        }
 
         data.markDirty();
 
@@ -356,6 +364,15 @@ public class ItemsHandler {
                     TextFormatting.GOLD +
                             "Time suddenly rushes toward its inevitable end..."
             ));
+            EntityPlayer player = event.getEntityPlayer();
+            player.world.playSound(
+                    null,
+                    player.getPosition(),
+                    SoundEvents.ENTITY_WITHER_SPAWN,
+                    SoundCategory.PLAYERS,
+                    2.5F,
+                    1.0F
+            );
         }
         data.markDirty();
         event.getItemStack().shrink(1);

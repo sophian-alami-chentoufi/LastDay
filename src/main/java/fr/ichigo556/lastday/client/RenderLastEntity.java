@@ -24,9 +24,11 @@ public class RenderLastEntity extends RenderLiving<LastEntity> {
 
     @Override
     protected void preRenderCallback(LastEntity entity, float partialTicks) {
-        float shake = (entity.ticksExisted + partialTicks) * 0.3F;
-        float offsetX = net.minecraft.util.math.MathHelper.sin(shake) * 0.03F;
-        float offsetZ = net.minecraft.util.math.MathHelper.cos(shake * 1.3F) * 0.03F;
-        net.minecraft.client.renderer.GlStateManager.translate(offsetX, 0, offsetZ);
+        float time = entity.ticksExisted + partialTicks;
+        float shakeX = net.minecraft.util.math.MathHelper.sin(time * 2.5F) * 0.09F
+                + net.minecraft.util.math.MathHelper.sin(time * 7.3F) * 0.05F;
+        float shakeZ = net.minecraft.util.math.MathHelper.cos(time * 3.1F) * 0.09F
+                + net.minecraft.util.math.MathHelper.cos(time * 6.7F) * 0.05F;
+        net.minecraft.client.renderer.GlStateManager.translate(shakeX, 0, shakeZ);
     }
 }

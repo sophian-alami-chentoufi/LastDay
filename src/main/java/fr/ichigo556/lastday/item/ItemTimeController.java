@@ -44,37 +44,4 @@ public class ItemTimeController extends Item {
     public EnumRarity getRarity(ItemStack stack) {
         return EnumRarity.EPIC;
     }
-
-    @Override
-    public ActionResult<ItemStack> onItemRightClick(World world, EntityPlayer player, EnumHand hand) {
-
-        ItemStack stack = player.getHeldItem(hand);
-
-        if (world.isRemote)
-            return new ActionResult<>(net.minecraft.util.EnumActionResult.SUCCESS, stack);
-
-        GameRules rules = world.getGameRules();
-        int current = rules.getInt("randomTickSpeed");
-        int newSpeed;
-        String message;
-
-        boolean moving = player.motionX * player.motionX + player.motionZ * player.motionZ > 0.003;
-
-        if (player.isSneaking()) {
-            newSpeed = Math.max(MIN_TICK_SPEED, current - STEP);
-            message = "Time slows down...";
-        } else if (moving) {
-            newSpeed = Math.min(MAX_TICK_SPEED, current + STEP);
-            message = "Time accelerates...";
-        } else {
-            newSpeed = 0;
-            message = "Time freezes.";
-        }
-
-        rules.setOrCreateGameRule("randomTickSpeed", String.valueOf(newSpeed));
-
-        player.sendMessage(new TextComponentString(TextFormatting.GOLD + message));
-
-        return new ActionResult<>(net.minecraft.util.EnumActionResult.SUCCESS, stack);
-    }
 }

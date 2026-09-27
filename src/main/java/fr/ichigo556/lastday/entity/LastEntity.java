@@ -3,6 +3,7 @@ package fr.ichigo556.lastday.entity;
 import fr.ichigo556.lastday.LastDay;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.init.SoundEvents;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.player.EntityPlayer;
@@ -12,12 +13,15 @@ import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.EnumParticleTypes;
+import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.BossInfo;
 import net.minecraft.world.BossInfoServer;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 
 import java.util.*;
 
@@ -31,21 +35,26 @@ public class LastEntity extends EntityLiving {
     private static final DataParameter<Byte> POSE =
             EntityDataManager.createKey(LastEntity.class, DataSerializers.BYTE);
 
-    private static final int TELEGRAPH_TICKS = 10;
     private static final int WAVE_COOLDOWN_MIN = 8;
     private static final int WAVE_COOLDOWN_MAX = 20;
     private static final int WAVE_COUNT_MIN = 5;
     private static final int WAVE_COUNT_MAX = 10;
     private static final int SHOT_INTERVAL = 2;
 
-    private static final int ROLLBACK_BLINDNESS_TICKS = 60;
-    private static final int ROLLBACK_SLOWNESS_TICKS = 40;
+    private static final int ROLLBACK_BLINDNESS_TICKS = 40;
+    private static final int ROLLBACK_SLOWNESS_TICKS = 20;
     private static final int ROLLBACK_DELAY_TICKS = 40;
-    private static final int ROLLBACK_HISTORY_TICKS = 100;
+    private static final int ROLLBACK_HISTORY_TICKS = 300;
 
     private static final double FOLLOW_DISTANCE = 10.0;
     private static final double FOLLOW_SPEED = 0.18;
     private static final double HOVER_ABOVE_TARGET = 4.0;
+
+    private static final int TELEGRAPH_TICKS = 10;
+    private static final int SPECIAL_TELEGRAPH_TICKS = 60; // 3 secondes
+
+    private boolean dying = false;
+    private boolean soundRallBackAttackPlayed = false;
 
     private final BossInfoServer bossInfo = new BossInfoServer(
             new TextComponentString(TextFormatting.DARK_RED + "Last Entity"),
@@ -125,28 +134,24 @@ public class LastEntity extends EntityLiving {
     private void updateMovement() {
         EntityPlayer target = pickTarget();
 
-        if (target == null) {
-            this.motionX *= 0.9;
-            this.motionZ *= 0.9;
+        if (target == null)
             return;
-        }
 
         double dx = target.posX - this.posX;
         double dz = target.posZ - this.posZ;
         double horizontalDist = Math.sqrt(dx * dx + dz * dz);
 
-        if (horizontalDist > 0.01) {
-            if (horizontalDist > FOLLOW_DISTANCE + 1.0) {
-                this.motionX = (dx / horizontalDist) * FOLLOW_SPEED;
-                this.motionZ = (dz / horizontalDist) * FOLLOW_SPEED;
-            } else if (horizontalDist < FOLLOW_DISTANCE - 1.0) {
-                this.motionX = -(dx / horizontalDist) * FOLLOW_SPEED * 0.5;
-                this.motionZ = -(dz / horizontalDist) * FOLLOW_SPEED * 0.5;
-            } else {
-                this.motionX *= 0.8;
-                this.motionZ *= 0.8;
-            }
+        double moveX = 0, moveZ = 0;
 
+        if (horizontalDist > FOLLOW_DISTANCE + 1.0) {
+            moveX = (dx / horizontalDist) * FOLLOW_SPEED;
+            moveZ = (dz / horizontalDist) * FOLLOW_SPEED;
+        } else if (horizontalDist < FOLLOW_DISTANCE - 1.0 && horizontalDist > 0.01) {
+            moveX = -(dx / horizontalDist) * FOLLOW_SPEED * 0.5;
+            moveZ = -(dz / horizontalDist) * FOLLOW_SPEED * 0.5;
+        }
+
+        if (horizontalDist > 0.01) {
             float targetYaw = (float) (Math.toDegrees(Math.atan2(dz, dx)) - 90.0);
             this.rotationYaw = targetYaw;
             this.rotationYawHead = targetYaw;
@@ -159,6 +164,10 @@ public class LastEntity extends EntityLiving {
         } else {
             hoverY += (desiredY - hoverY) * 0.03;
         }
+
+        double moveY = hoverY - this.posY;
+
+        this.move(net.minecraft.entity.MoverType.SELF, moveX, moveY, moveZ);
     }
 
     @Override
@@ -167,11 +176,19 @@ public class LastEntity extends EntityLiving {
 
         super.onUpdate();
 
-        if (!Double.isNaN(hoverY)) {
-            this.posY = hoverY;
-            this.lastTickPosY = hoverY;
-        }
+        if (world.isRemote)
+            return;
+
+        if (dying)
+            return; // plus aucune attaque, plus aucun mouvement de combat pendant la mort
+
+        recordPositions();
+        processPendingRollbacks();
+        updateBossBarViewers();
+
+        this.motionX = 0;
         this.motionY = 0;
+        this.motionZ = 0;
         this.fallDistance = 0;
 
         if (world.isRemote)
@@ -182,6 +199,14 @@ public class LastEntity extends EntityLiving {
         updateBossBarViewers();
 
         if (telegraphTicksLeft > 0) {
+            if (pendingAttack == POSE_BOTH_ARMS) {
+                spawnAura(0.6F, 0.05F, 0.8F); // violet
+                if(!soundRallBackAttackPlayed){
+                    world.playSound(null, this.posX, this.posY, this.posZ,
+                            SoundEvents.ENTITY_WITHER_AMBIENT, SoundCategory.HOSTILE, 5.0F, 1.0F);
+                    soundRallBackAttackPlayed = true;
+                }
+            }
             telegraphTicksLeft--;
             if (telegraphTicksLeft == 0) {
                 if (pendingAttack == POSE_BOTH_ARMS) {
@@ -224,7 +249,10 @@ public class LastEntity extends EntityLiving {
                 ? POSE_BOTH_ARMS
                 : (this.rand.nextBoolean() ? POSE_LEFT_ARM : POSE_RIGHT_ARM);
         setPose(pendingAttack);
-        telegraphTicksLeft = TELEGRAPH_TICKS;
+        telegraphTicksLeft = special ? SPECIAL_TELEGRAPH_TICKS : TELEGRAPH_TICKS;
+
+        //Reset le son joué
+        soundRallBackAttackPlayed = false;
     }
 
     private void startWave() {
@@ -237,12 +265,20 @@ public class LastEntity extends EntityLiving {
         if (target == null)
             return;
 
+        double fromX = this.posX, fromY = this.posY + this.height * 0.5, fromZ = this.posZ;
+        double toX = target.posX, toY = target.posY + target.height * 0.5, toZ = target.posZ;
+
         if (pose == POSE_RIGHT_ARM) {
             world.spawnEntity(new MeteoriteEntity(
                     world, target.posX, target.posY + 20, target.posZ));
+            spawnBeam(fromX, fromY, fromZ, toX, toY, toZ, 0.1F, 0.3F, 1.0F);
+            world.playSound(null, this.posX, this.posY, this.posZ,
+                    SoundEvents.ENTITY_GHAST_SHOOT, SoundCategory.HOSTILE, 5.0F, 1.0F);
+
         } else if (pose == POSE_LEFT_ARM) {
             world.addWeatherEffect(new EntityLightningBolt(
                     world, target.posX, target.posY, target.posZ, false));
+            spawnBeam(fromX, fromY, fromZ, toX, toY, toZ, 1.0F, 0.05F, 0.05F);
         }
     }
 
@@ -270,6 +306,9 @@ public class LastEntity extends EntityLiving {
         player.addPotionEffect(new PotionEffect(MobEffects.BLINDNESS, ROLLBACK_BLINDNESS_TICKS, 0, false, false));
         player.addPotionEffect(new PotionEffect(MobEffects.SLOWNESS, ROLLBACK_SLOWNESS_TICKS, 9, false, false));
         pendingRollback.put(uuid, ROLLBACK_DELAY_TICKS);
+
+        world.playSound(null, player.posX, player.posY, player.posZ,
+                SoundEvents.ENTITY_WITHER_AMBIENT, SoundCategory.HOSTILE, 5.0F, 1.0F);
     }
 
     private void processPendingRollbacks() {
@@ -288,6 +327,8 @@ public class LastEntity extends EntityLiving {
                         player.connection.setPlayerLocation(
                                 oldPos.x, oldPos.y, oldPos.z,
                                 player.rotationYaw, player.rotationPitch);
+                        player.world.playSound(null, player.posX, player.posY, player.posZ,
+                                SoundEvents.ENTITY_ELDER_GUARDIAN_CURSE, SoundCategory.PLAYERS, 10.0F, 1.0F);
                     }
                     player.sendMessage(new TextComponentString(
                             TextFormatting.DARK_RED + "...the flow of time has been manipulated..."));
@@ -314,5 +355,47 @@ public class LastEntity extends EntityLiving {
             bossInfo.removePlayer(player);
         }
         super.setDead();
+    }
+
+    private void spawnColoredParticle(double x, double y, double z, float r, float g, float b) {
+        if (!(world instanceof WorldServer))
+            return;
+        ((WorldServer) world).spawnParticle(
+                EnumParticleTypes.REDSTONE, x, y, z, 0,
+                Math.max(r, 0.001F), g, b, 1.0D
+        );
+    }
+
+    private void spawnBeam(double x1, double y1, double z1, double x2, double y2, double z2,
+                           float r, float g, float b) {
+        int density = 20;
+        for (int i = 0; i <= density; i++) {
+            double t = (double) i / density;
+            spawnColoredParticle(
+                    x1 + (x2 - x1) * t,
+                    y1 + (y2 - y1) * t,
+                    z1 + (z2 - z1) * t,
+                    r, g, b
+            );
+        }
+    }
+
+    private void spawnAura(float r, float g, float b) {
+        for (int i = 0; i < 3; i++) {
+            double ox = (this.rand.nextDouble() - 0.5) * 1.5;
+            double oy = this.rand.nextDouble() * 2.0;
+            double oz = (this.rand.nextDouble() - 0.5) * 1.5;
+            spawnColoredParticle(this.posX + ox, this.posY + oy, this.posZ + oz, r, g, b);
+        }
+    }
+
+    public void removeFromBossBar(EntityPlayerMP player) {
+        bossInfo.removePlayer(player);
+    }
+
+    public void setDying() {
+        this.dying = true;
+        this.telegraphTicksLeft = 0;
+        this.waveShotsLeft = 0;
     }
 }

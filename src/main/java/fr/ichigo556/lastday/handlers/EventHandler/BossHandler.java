@@ -33,7 +33,7 @@ public class BossHandler {
 
     private static final int SPAWN_SEQUENCE_DURATION = 60;
     private static final int DEATH_SEQUENCE_DURATION = 100;
-    private static final int EXPLOSION_INTERVAL = 10;
+    private static final int EXPLOSION_INTERVAL = 5;
 
     private boolean spawnSequenceActive = false;
     private int spawnTicksLeft = 0;
@@ -174,7 +174,7 @@ public class BossHandler {
         world.spawnParticle(
                 EnumParticleTypes.EXPLOSION_HUGE,
                 x, ground.getY() + 1, z,
-                0, 0, 0
+                1, 0.0, 0.0, 0.0, 0.0
         );
     }
 
@@ -187,6 +187,7 @@ public class BossHandler {
         dyingBoss = found.isEmpty() ? null : found.get(0);
 
         if (dyingBoss != null) {
+            dyingBoss.setDying();
             deathX = dyingBoss.posX;
             deathY = dyingBoss.posY;
             deathZ = dyingBoss.posZ;
@@ -211,19 +212,12 @@ public class BossHandler {
 
         if (deathTicksLeft % EXPLOSION_INTERVAL == 0) {
             spawnExplosionFx(world, deathX, deathZ, 4);
+            spawnWhiteParticles(world, deathX, deathY, deathZ);
         }
 
         deathTicksLeft--;
 
         if (deathTicksLeft <= 0) {
-
-            world.playSound(
-                    null,
-                    deathX, deathY, deathZ,
-                    SoundEvents.ENTITY_ENDERDRAGON_DEATH,
-                    SoundCategory.HOSTILE,
-                    5.0F, 1.0F
-            );
 
             if (dyingBoss != null) {
                 dyingBoss.setDead();
@@ -250,11 +244,6 @@ public class BossHandler {
             if (!player.inventory.hasItemStack(controller)) {
                 player.addItemStackToInventory(controller);
             }
-
-            player.sendMessage(new net.minecraft.util.text.TextComponentString(
-                    net.minecraft.util.text.TextFormatting.GOLD +
-                            "Time flows once more... but LastDay is gone forever."
-            ));
         }
     }
 
@@ -292,10 +281,23 @@ public class BossHandler {
             return;
 
         EntityPlayerMP player = (EntityPlayerMP) event.player;
+
+        for (LastEntity boss : player.getServer().getWorld(LastDay.DIM_ID).getEntities(LastEntity.class, e -> true)) {
+            boss.removeFromBossBar(player);
+        }
+
         player.changeDimension(LastDay.DIM_ID,
                 new TeleporterSimple(player.getServer().getWorld(LastDay.DIM_ID)));
         player.connection.setPlayerLocation(
                 pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5,
                 player.rotationYaw, player.rotationPitch);
+    }
+
+    private void spawnWhiteParticles(WorldServer world, double x, double y, double z) {
+        world.spawnParticle(
+                EnumParticleTypes.CLOUD,
+                x, y + 1, z,
+                25, 1.2, 1.2, 1.2, 0.05
+        );
     }
 }
