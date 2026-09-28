@@ -155,6 +155,7 @@ public class BossHandler {
 
         for (EntityPlayerMP player : getPlayersInLastDay(world)) {
             PacketHandler.INSTANCE.sendTo(new PacketPlayBossMusic(), player);
+            AdvancementHelper.grant(player, AdvancementHelper.LAST_ENTITY);
         }
     }
 

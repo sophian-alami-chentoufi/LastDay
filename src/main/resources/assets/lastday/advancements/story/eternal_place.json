@@ -1,0 +1,17 @@
+{
+  "parent": "lastday:lastday_root",
+  "display": {
+    "icon": { "item": "lastday:localisator" },
+    "title": "ERROR, area not found...",
+    "description": "Enter the Eternal Place for the first time",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
