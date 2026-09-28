@@ -4,7 +4,7 @@
     "icon": { "item": "lastday:time_controller" },
     "title": "Time and space hold no more secrets...",
     "description": "Get the Time Controller",
-    "frame": "goal",
+    "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": true

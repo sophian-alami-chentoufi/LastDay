@@ -139,7 +139,7 @@ public class CheckHandler {
                     player.addItemStackToInventory(skipper);
                 }
                 player.sendMessage(new TextComponentString(
-                        TextFormatting.DARK_RED + "Encounter FAILURE"
+                        TextFormatting.DARK_RED + "Encounter : FAILURE"
                 ));
                 player.sendMessage(new TextComponentString(
                         TextFormatting.GRAY + "The phenomenon gives you a chance, try again the next day..."
