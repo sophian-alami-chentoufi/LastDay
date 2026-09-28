@@ -65,20 +65,18 @@ public class TimeControllerHandler {
         }
 
         // En mouvement = accélération
-        else if (player.isSprinting()
-                || Math.abs(player.moveForward) > 0.01F
-                || Math.abs(player.moveStrafing) > 0.01F) {
+        else if (player.isSprinting()) {
 
             TimeControlState.mode = TimeControlState.MODE_FAST;
 
             player.sendMessage(new TextComponentString(
                     TextFormatting.YELLOW + "Time accelerates..."
             ));
+
         }
 
         // Immobile = arrêt
         else {
-
             TimeControlState.mode = TimeControlState.MODE_FROZEN;
 
             // On mémorise immédiatement le temps actuel
@@ -90,5 +88,87 @@ public class TimeControllerHandler {
         }
     }
 
-    
+    @SubscribeEvent
+    public void onWorldTick(TickEvent.WorldTickEvent event) {
+
+        if (event.phase != TickEvent.Phase.END)
+            return;
+
+        if (event.world.isRemote)
+            return;
+
+        switch (TimeControlState.mode) {
+
+            case TimeControlState.MODE_FROZEN:
+
+                /*
+                 * Le monde Minecraft avance normalement son temps
+                 * pendant le tick.
+                 *
+                 * On remet donc constamment le temps à la valeur
+                 * mémorisée.
+                 */
+                if (frozenWorldTime == -1) {
+                    frozenWorldTime = event.world.getWorldTime();
+                }
+
+                event.world.setWorldTime(frozenWorldTime);
+
+                break;
+
+
+            case TimeControlState.MODE_SLOW:
+
+                /*
+                 * Le temps normal avance de +1 par tick.
+                 *
+                 * Tous les 3 ticks, on retire 1 tick :
+                 *
+                 * 3 ticks normaux = +3
+                 * compensation = -1
+                 * résultat = +2
+                 *
+                 * Le temps passe donc à environ 2/3 de sa vitesse normale.
+                 */
+                if (event.world.getTotalWorldTime() % 3 == 0) {
+
+                    long slowTime = event.world.getWorldTime();
+
+                    event.world.setWorldTime(slowTime - 1);
+                }
+
+                break;
+
+
+            case TimeControlState.MODE_FAST:
+
+                /*
+                 * Le monde avance déjà normalement de +1.
+                 *
+                 * On ajoute 10 ticks supplémentaires.
+                 *
+                 * Résultat :
+                 * +1 normal +10 supplémentaires = +11 ticks/tick
+                 */
+                event.world.setWorldTime(
+                        event.world.getWorldTime() + 10
+                );
+
+                break;
+
+
+            case TimeControlState.MODE_NORMAL:
+
+            default:
+
+                /*
+                 * Rien à faire.
+                 * Minecraft gère normalement son temps.
+                 */
+
+                frozenWorldTime = -1;
+
+                break;
+        }
+    }
 }
