@@ -1,6 +1,7 @@
 package fr.ichigo556.lastday.handlers.EventHandler;
 
 import fr.ichigo556.lastday.LastDay;
+import fr.ichigo556.lastday.LastDayText;
 import fr.ichigo556.lastday.data.LastDayData;
 import fr.ichigo556.lastday.structures.EternalPlaceGenerator;
 import net.minecraft.entity.player.EntityPlayer;
@@ -48,7 +49,7 @@ public class StructureProtectionHandler {
     }
 
     private void errorMessage(EntityPlayer player){
-        player.sendMessage(new TextComponentString(TextFormatting.DARK_GRAY+ "A strange force prevents you from interacting with the area..."));
+        player.sendMessage(new TextComponentString(TextFormatting.DARK_GRAY+ LastDayText.getText(18)));
     }
 
     // Casse par un joueur (main ou outil)

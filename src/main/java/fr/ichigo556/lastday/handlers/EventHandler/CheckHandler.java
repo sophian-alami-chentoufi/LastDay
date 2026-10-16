@@ -1,6 +1,7 @@
 package fr.ichigo556.lastday.handlers.EventHandler;
 
 import fr.ichigo556.lastday.LastDay;
+import fr.ichigo556.lastday.LastDayText;
 import fr.ichigo556.lastday.blocks.BlockLocalisator;
 import fr.ichigo556.lastday.data.LastDayData;
 import fr.ichigo556.lastday.init.ModItem;
@@ -59,7 +60,7 @@ public class CheckHandler {
                 if (player.dimension != LastDay.DIM_ID)
                     continue;
                 player.sendMessage(new TextComponentString(
-                        TextFormatting.RED + "Two Minutes Remaining..."
+                        TextFormatting.RED + LastDayText.getText(1)
                 ));
                 player.world.playSound(
                         null,
@@ -139,14 +140,14 @@ public class CheckHandler {
                     player.addItemStackToInventory(skipper);
                 }
                 player.sendMessage(new TextComponentString(
-                        TextFormatting.DARK_RED + "Encounter : FAILURE"
+                        TextFormatting.DARK_RED + LastDayText.getText(3)
                 ));
                 player.sendMessage(new TextComponentString(
-                        TextFormatting.GRAY + "The phenomenon gives you a chance, try again the next day..."
+                        TextFormatting.GRAY + LastDayText.getText(4)
                 ));
             } else {
                 player.sendMessage(new TextComponentString(
-                        TextFormatting.RED + "The last day has ended."
+                        TextFormatting.RED + LastDayText.getText(5)
                 ));
             }
         }

@@ -1,5 +1,6 @@
 package fr.ichigo556.lastday.handlers.EventHandler;
 
+import fr.ichigo556.lastday.LastDayText;
 import fr.ichigo556.lastday.init.ModItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.text.TextComponentString;
@@ -42,7 +43,7 @@ public class TimeControllerHandler {
             frozenWorldTime = -1;
 
             player.sendMessage(new TextComponentString(
-                    TextFormatting.GOLD + "Time returns to normal."
+                    TextFormatting.GOLD + LastDayText.getText(19)
             ));
 
             return;
@@ -59,7 +60,7 @@ public class TimeControllerHandler {
             TimeControlState.mode = TimeControlState.MODE_SLOW;
 
             player.sendMessage(new TextComponentString(
-                    TextFormatting.AQUA + "Time slows down..."
+                    TextFormatting.AQUA + LastDayText.getText(20)
             ));
 
         }
@@ -70,7 +71,7 @@ public class TimeControllerHandler {
             TimeControlState.mode = TimeControlState.MODE_FAST;
 
             player.sendMessage(new TextComponentString(
-                    TextFormatting.YELLOW + "Time accelerates..."
+                    TextFormatting.YELLOW + LastDayText.getText(21)
             ));
 
         }
@@ -83,7 +84,7 @@ public class TimeControllerHandler {
             frozenWorldTime = event.getWorld().getWorldTime();
 
             player.sendMessage(new TextComponentString(
-                    TextFormatting.RED + "Time freezes."
+                    TextFormatting.RED + LastDayText.getText(22)
             ));
         }
     }

@@ -1,5 +1,6 @@
 package fr.ichigo556.lastday.client;
 
+import fr.ichigo556.lastday.LastDayText;
 import fr.ichigo556.lastday.network.PacketHandler;
 import fr.ichigo556.lastday.network.PacketTeleportLastDay;
 import net.minecraft.client.Minecraft;
@@ -73,7 +74,7 @@ public class TimeChangerAnimation {
                 Minecraft.getMinecraft().player.sendMessage(
                         new TextComponentString(
                                 TextFormatting.DARK_RED +
-                                        "Skipping " + skippedDays + " days..."
+                                        LastDayText.skippingDays(skippedDays)
                         )
                 );
 

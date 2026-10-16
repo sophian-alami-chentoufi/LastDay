@@ -1,6 +1,7 @@
 package fr.ichigo556.lastday.handlers.EventHandler;
 
 import fr.ichigo556.lastday.LastDay;
+import fr.ichigo556.lastday.LastDayText;
 import fr.ichigo556.lastday.dimension.WorldProviderLastDay;
 import fr.ichigo556.lastday.entity.MeteoriteEntity;
 import fr.ichigo556.lastday.data.LastDayData;
@@ -455,7 +456,7 @@ public class DimensionHandler {
         player.sendMessage(
                 new TextComponentString(
                         TextFormatting.GRAY +
-                                "A strange silence reigns..."
+                                LastDayText.getText(5)
                 )
         );
     }

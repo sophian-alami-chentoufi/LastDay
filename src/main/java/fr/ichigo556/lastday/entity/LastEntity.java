@@ -1,6 +1,7 @@
 package fr.ichigo556.lastday.entity;
 
 import fr.ichigo556.lastday.LastDay;
+import fr.ichigo556.lastday.LastDayText;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.init.SoundEvents;
@@ -331,7 +332,7 @@ public class LastEntity extends EntityLiving {
                                 SoundEvents.ENTITY_ELDER_GUARDIAN_CURSE, SoundCategory.PLAYERS, 10.0F, 1.0F);
                     }
                     player.sendMessage(new TextComponentString(
-                            TextFormatting.DARK_RED + "...the flow of time has been manipulated..."));
+                            TextFormatting.DARK_RED + LastDayText.getText(0)));
                 }
             } else {
                 entry.setValue(ticksLeft);

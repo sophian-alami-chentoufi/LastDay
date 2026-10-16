@@ -1,6 +1,7 @@
 package fr.ichigo556.lastday.handlers.EventHandler;
 
 import fr.ichigo556.lastday.LastDay;
+import fr.ichigo556.lastday.LastDayText;
 import fr.ichigo556.lastday.blocks.BlockLocalisator;
 import fr.ichigo556.lastday.data.LastDayData;
 import fr.ichigo556.lastday.init.ModBlocks;
@@ -43,7 +44,7 @@ public class ItemsHandler {
 
         if (overworldData.observatoryPos == null) {
             event.getEntityPlayer().sendMessage(
-                    new TextComponentString("Observatory not generated.")
+                    new TextComponentString(LastDayText.getText(6))
             );
             return;
         }
@@ -51,13 +52,7 @@ public class ItemsHandler {
         BlockPos pos = overworldData.observatoryPos;
 
         event.getEntityPlayer().sendMessage(
-                new TextComponentString(
-                        TextFormatting.GRAY + "The Triggerer resonates...\n" +
-                                TextFormatting.DARK_PURPLE+ "Forgotten coordinates recovered:\n"+
-                                TextFormatting.GRAY + "  X: " +TextFormatting.GOLD + pos.getX() +
-                                TextFormatting.GRAY + "  Y: " +TextFormatting.GOLD + "???" +
-                                TextFormatting.GRAY + "  Z: " +TextFormatting.GOLD + pos.getZ()
-                )
+                new TextComponentString(LastDayText.forgottenCoordinatesRecovered(pos.getX(), pos.getZ()))
         );
 
         int x = overworldData.observatoryPos.getX()+16;
@@ -103,19 +98,14 @@ public class ItemsHandler {
             event.getEntityPlayer().sendMessage(
                     new TextComponentString(
                             TextFormatting.RED +
-                                    "No Eternal Place coordinates were found."
+                                    LastDayText.getText(7)
                     )
             );
             return;
         }
 
         event.getEntityPlayer().sendMessage(
-                new TextComponentString(
-                        TextFormatting.DARK_AQUA + "Unknown coordinates detected:\n" +
-                                TextFormatting.GRAY + "  X: " + TextFormatting.GOLD + eternalPlacePos.getX() +
-                                TextFormatting.GRAY + "  Y: " + TextFormatting.GOLD + "???" +
-                                TextFormatting.GRAY + "  Z: " + TextFormatting.GOLD + eternalPlacePos.getZ()
-                )
+                new TextComponentString(LastDayText.unknowCoordinatesRecovered(eternalPlacePos.getX(), eternalPlacePos.getZ()))
         );
 
         // boucle vit sur l'instance LastDay, pas Overworld
@@ -181,7 +171,7 @@ public class ItemsHandler {
 
         // Le joueur doit tenir l'Observatory Triggerer
         if(event.getItemStack().getItem() != ModItem.OBSERVATORY_TRIGGERER){
-            event.getEntityPlayer().sendMessage(new TextComponentString("The Time Changer tried to activate but failed."));
+            event.getEntityPlayer().sendMessage(new TextComponentString(LastDayText.getText(8)));
             return;
         }
 
@@ -200,7 +190,7 @@ public class ItemsHandler {
 
                 player.sendMessage(new TextComponentString(
                         TextFormatting.RED +
-                                "Time has come to an end."
+                                LastDayText.getText(9)
                 ));
 
                 event.setCanceled(true);
@@ -222,7 +212,7 @@ public class ItemsHandler {
 
             player.sendMessage(new TextComponentString(
                     TextFormatting.GRAY +
-                            "The flow of time has stabilized."
+                            LastDayText.getText(10)
             ));
         }
     }
@@ -259,19 +249,14 @@ public class ItemsHandler {
 
             event.getEntityPlayer().sendMessage(new TextComponentString(
                     TextFormatting.RED +
-                            "The last cycle has not yet reached its end."
+                            LastDayText.getText(11)
             ));
 
             event.setCanceled(true);
             return;
         }
         if(data.trial5Won){
-            event.getEntityPlayer().sendMessage(new TextComponentString(
-                    TextFormatting.DARK_RED +
-                            "Last Day has fallen silent forever.\n" +
-                            TextFormatting.GRAY +
-                            "No cycle remains to awaken."
-            ));
+            event.getEntityPlayer().sendMessage(new TextComponentString(LastDayText.silentForever()));
 
             event.setCanceled(true);
             return;
@@ -299,9 +284,7 @@ public class ItemsHandler {
         overworldData.markDirty();
 
         event.getEntityPlayer().sendMessage(new TextComponentString(
-                TextFormatting.GREEN +
-                        "A new cycle has begun."
-        ));
+                TextFormatting.GREEN + LastDayText.getText(12)));
 
         event.setCanceled(true);
     }
@@ -325,7 +308,7 @@ public class ItemsHandler {
 
             event.getEntityPlayer().sendMessage(new TextComponentString(
                     TextFormatting.RED +
-                            "The flow of time cannot be altered here."
+                            LastDayText.getText(13)
             ));
 
             return;
@@ -337,7 +320,7 @@ public class ItemsHandler {
 
             event.getEntityPlayer().sendMessage(new TextComponentString(
                     TextFormatting.RED +
-                            "Time has already come to an end."
+                            LastDayText.getText(14)
             ));
 
             return;
@@ -347,7 +330,7 @@ public class ItemsHandler {
 
             event.getEntityPlayer().sendMessage(new TextComponentString(
                     TextFormatting.GRAY +
-                            "The end is already near."
+                            LastDayText.getText(15)
             ));
 
             return;
@@ -356,13 +339,13 @@ public class ItemsHandler {
         if (data.boucle == 5) {
             data.time = 21840;
             event.getEntityPlayer().sendMessage(new TextComponentString(
-                    TextFormatting.RED + "The TRUE end incoming"
+                    TextFormatting.RED + LastDayText.getText(16)
             ));
         } else {
             data.time = 22200;
             event.getEntityPlayer().sendMessage(new TextComponentString(
                     TextFormatting.GOLD +
-                            "Time suddenly rushes toward its inevitable end..."
+                            LastDayText.getText(17)
             ));
             EntityPlayer player = event.getEntityPlayer();
             player.world.playSound(
