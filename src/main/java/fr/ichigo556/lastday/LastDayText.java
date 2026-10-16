@@ -62,6 +62,7 @@ public final class LastDayText {
                 "Last Day has fallen silent forever.\n" +
                 TextFormatting.GRAY +
                 "No cycle remains to awaken.";
+
     }
 
 }
