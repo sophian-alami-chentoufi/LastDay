@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "AEC",
+    " D "
+  ],
+  "key": {
+    "A": {
+      "item": "lastday:acceleration_stone"
+    },
+    "B": {
+      "item": "lastday:slow_down_stone"
+    },
+    "C": {
+      "item": "lastday:stop_stone"
+    },
+    "D": {
+      "item": "lastday:space_stone"
+    },
+    "E": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "lastday:observatory_triggerer",
+    "count": 1
+  }
+}

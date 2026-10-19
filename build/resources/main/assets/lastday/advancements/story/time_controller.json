@@ -1,0 +1,22 @@
+{
+  "parent": "lastday:lastday_root",
+  "display": {
+    "icon": { "item": "lastday:time_controller" },
+    "title": "Le temps et l'espace ne recèlent plus de secrets...",
+    "description": "Obtenez le Contrôleur Temporelle",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "has_time_controller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "item": "lastday:time_controller" }
+        ]
+      }
+    }
+  }
+}

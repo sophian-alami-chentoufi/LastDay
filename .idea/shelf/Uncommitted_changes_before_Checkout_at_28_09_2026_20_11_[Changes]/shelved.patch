@@ -1,0 +1,19 @@
+Index: build/tmp/jar/MANIFEST.MF
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>Manifest-Version: 1.0\nImplementation-Title: LastDay\nImplementation-Version: 1.12.2-1.0\nSpecification-Vendor: examplemodsareus\nSpecification-Title: examplemod\nImplementation-Timestamp: 2026-09-28T20:01:55+0200\nSpecification-Version: 1\nImplementation-Vendor: examplemodsareus\n\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/build/tmp/jar/MANIFEST.MF b/build/tmp/jar/MANIFEST.MF
+--- a/build/tmp/jar/MANIFEST.MF	(revision acc23858de0082451d8432c50d0dcc72fe1b95a7)
++++ b/build/tmp/jar/MANIFEST.MF	(date 1790619036335)
+@@ -3,7 +3,7 @@
+ Implementation-Version: 1.12.2-1.0
+ Specification-Vendor: examplemodsareus
+ Specification-Title: examplemod
+-Implementation-Timestamp: 2026-09-28T20:01:55+0200
++Implementation-Timestamp: 2026-09-28T20:10:30+0200
+ Specification-Version: 1
+ Implementation-Vendor: examplemodsareus
+ 

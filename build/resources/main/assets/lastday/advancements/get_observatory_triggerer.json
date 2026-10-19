@@ -1,0 +1,18 @@
+{
+  "parent": "lastday:lastday_root",
+  "display": {
+    "icon": { "item": "lastday:observatory_triggerer" },
+    "title": "Ouaiiiiis ! Je t'ai trouvé !",
+    "description": "Fabriquez votre premier Déclencheur.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "crafted_item": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": { "recipe": "lastday:observatory_triggerer" }
+    }
+  }
+}
