@@ -110,7 +110,7 @@ public final class LastDayText {
 
     // ── Messages chaotiques de Last Entity ───────────────────────────────
     private static final String[] BOSS_MESSAGES = {
-            "Encore !",
+            "Encore!",
             "Vous ne devriez pas être ici...",
             "Je me souviens de chacun d'entre vous.",
             "Les chercheurs ont essayé, mais ont échoué... Vous avez réussi.",
