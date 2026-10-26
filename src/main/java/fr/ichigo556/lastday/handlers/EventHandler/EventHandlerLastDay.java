@@ -17,5 +17,6 @@ public class EventHandlerLastDay {
         MinecraftForge.EVENT_BUS.register(new BossHandler());
         MinecraftForge.EVENT_BUS.register(new TimeControllerHandler());
         MinecraftForge.EVENT_BUS.register(new AdvancementHandler());
+        MinecraftForge.EVENT_BUS.register(new SupernovaHandler());
     }
 }

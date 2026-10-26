@@ -6,6 +6,7 @@ import fr.ichigo556.lastday.blocks.BlockLocalisator;
 import fr.ichigo556.lastday.data.LastDayData;
 import fr.ichigo556.lastday.init.ModBlocks;
 import fr.ichigo556.lastday.init.ModItem;
+import fr.ichigo556.lastday.item.FinalStar;
 import fr.ichigo556.lastday.network.PacketHandler;
 import fr.ichigo556.lastday.network.PacketStartTimeChanger;
 import ibxm.Player;
@@ -169,6 +170,10 @@ public class ItemsHandler {
         if(event.getWorld().getBlockState(event.getPos()).getBlock() != ModBlocks.TIME_CHANGER)
             return;
 
+        // L'étoile finale est gérée par SupernovaHandler
+        if (FinalStar.is(event.getItemStack()))
+            return;
+
         // Le joueur doit tenir l'Observatory Triggerer
         if(event.getItemStack().getItem() != ModItem.OBSERVATORY_TRIGGERER){
             event.getEntityPlayer().sendMessage(new TextComponentString(LastDayText.getText(8)));
@@ -256,7 +261,23 @@ public class ItemsHandler {
             return;
         }
         if(data.trial5Won){
-            event.getEntityPlayer().sendMessage(new TextComponentString(LastDayText.silentForever()));
+
+            EntityPlayer player = event.getEntityPlayer();
+
+            player.sendMessage(new TextComponentString(LastDayText.silentForever()));
+
+            // L'étoile n'est donnée qu'une seule fois
+            if (!data.finalStarGiven) {
+                data.finalStarGiven = true;
+                data.markDirty();
+
+                player.sendMessage(new TextComponentString(LastDayText.lastThingToSee()));
+
+                ItemStack star = FinalStar.create();
+                if (!player.addItemStackToInventory(star)) {
+                    player.dropItem(star, false);
+                }
+            }
 
             event.setCanceled(true);
             return;
@@ -266,6 +287,7 @@ public class ItemsHandler {
         data.lastDayEnded = false;
         data.finalMusicPlayed = false;
         data.twoMinutesWarningPlayed = false;
+        data.endSkipOffered = false;
 
         if (data.trial5Failed) {
             // Retry : la boucle reste à 5, on efface juste l'échec précédent
@@ -304,50 +326,39 @@ public class ItemsHandler {
         if(event.getItemStack().getItem() != ModItem.TIME_SKIPPER)
             return;
 
-        if(event.getEntityPlayer().dimension != LastDay.DIM_ID) {
+        EntityPlayer player = event.getEntityPlayer();
 
-            event.getEntityPlayer().sendMessage(new TextComponentString(
-                    TextFormatting.RED +
-                            LastDayText.getText(13)
-            ));
-
+        if(player.dimension != LastDay.DIM_ID) {
+            player.sendMessage(new TextComponentString(
+                    TextFormatting.RED + LastDayText.getText(13)));
             return;
         }
 
         LastDayData data = LastDayData.get(event.getWorld());
 
         if(data.lastDayEnded) {
-
-            event.getEntityPlayer().sendMessage(new TextComponentString(
-                    TextFormatting.RED +
-                            LastDayText.getText(14)
-            ));
-
+            player.sendMessage(new TextComponentString(
+                    TextFormatting.RED + LastDayText.getText(14)));
             return;
         }
 
-        if(data.time >= 22200) {
+        // Boucle 5 : jusqu'à l'apparition du boss. Sinon : jusqu'à la dernière minute.
+        int target = (data.boucle == 5) ? 21840 : 22200;
 
-            event.getEntityPlayer().sendMessage(new TextComponentString(
-                    TextFormatting.GRAY +
-                            LastDayText.getText(15)
-            ));
-
+        if(data.time >= target) {
+            player.sendMessage(new TextComponentString(
+                    TextFormatting.GRAY + LastDayText.getText(15)));
             return;
         }
+
+        data.time = target;
 
         if (data.boucle == 5) {
-            data.time = 21840;
-            event.getEntityPlayer().sendMessage(new TextComponentString(
-                    TextFormatting.RED + LastDayText.getText(16)
-            ));
+            player.sendMessage(new TextComponentString(
+                    TextFormatting.RED + LastDayText.getText(16)));
         } else {
-            data.time = 22200;
-            event.getEntityPlayer().sendMessage(new TextComponentString(
-                    TextFormatting.GOLD +
-                            LastDayText.getText(17)
-            ));
-            EntityPlayer player = event.getEntityPlayer();
+            player.sendMessage(new TextComponentString(
+                    TextFormatting.GOLD + LastDayText.getText(17)));
             player.world.playSound(
                     null,
                     player.getPosition(),
@@ -357,15 +368,23 @@ public class ItemsHandler {
                     1.0F
             );
         }
+
+        // Boucles 1 à 4 : on propose de sauter la fin des temps
+        if (data.boucle >= 1 && data.boucle <= 4) {
+            data.endSkipOffered = true;
+            for (EntityPlayerMP p : player.getServer().getPlayerList().getPlayers()) {
+                if (p.dimension == LastDay.DIM_ID) {
+                    p.sendMessage(LastDayText.endSkipPrompt());
+                }
+            }
+        }
+
         data.markDirty();
         event.getItemStack().shrink(1);
 
-
         //Dont de la stone a la fin de l'épreuve
         if(data.boucle==0 || data.boucle==5) return;
-        EntityPlayer player = event.getEntityPlayer();
-        ItemStack stack = TrialZoneHandler.getStone(data.boucle);
-        player.addItemStackToInventory(stack);
+        player.addItemStackToInventory(TrialZoneHandler.getStone(data.boucle));
     }
 
 

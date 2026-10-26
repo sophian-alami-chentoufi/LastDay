@@ -140,14 +140,14 @@ public class CheckHandler {
                     player.addItemStackToInventory(skipper);
                 }
                 player.sendMessage(new TextComponentString(
-                        TextFormatting.DARK_RED + LastDayText.getText(3)
+                        TextFormatting.DARK_RED + LastDayText.getText(2)
                 ));
                 player.sendMessage(new TextComponentString(
-                        TextFormatting.GRAY + LastDayText.getText(4)
+                        TextFormatting.GRAY + LastDayText.getText(3)
                 ));
             } else {
                 player.sendMessage(new TextComponentString(
-                        TextFormatting.RED + LastDayText.getText(5)
+                        TextFormatting.RED + LastDayText.getText(4)
                 ));
             }
         }

@@ -48,6 +48,9 @@ public class LastDayData extends WorldSavedData {
     public boolean trial5Failed = false;    // l'invocation a échoué ce cycle (retry possible sans incrémenter boucle)
     public boolean trial5Won = false;       // le combat a été gagné : plus jamais réinitialisable
 
+    public boolean endSkipOffered = false; // le choix "sauter la fin des temps" est en attente
+    public boolean finalStarGiven = false; // l'étoile finale a été donnée (une seule fois)
+
 
 
     // Joueurs actuellement dans la zone d'épreuve de eternal_place_1
@@ -145,6 +148,9 @@ public class LastDayData extends WorldSavedData {
         trial5Failed = nbt.getBoolean("trial5Failed");
         trial5Won = nbt.getBoolean("trial5Won");
 
+        endSkipOffered = nbt.getBoolean("endSkipOffered");
+        finalStarGiven = nbt.getBoolean("finalStarGiven");
+
     }
 
 
@@ -218,6 +224,9 @@ public class LastDayData extends WorldSavedData {
         compound.setBoolean("bossActive", bossActive);
         compound.setBoolean("trial5Failed", trial5Failed);
         compound.setBoolean("trial5Won", trial5Won);
+
+        compound.setBoolean("endSkipOffered", endSkipOffered);
+        compound.setBoolean("finalStarGiven", finalStarGiven);
 
 
         return compound;

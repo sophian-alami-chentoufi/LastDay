@@ -79,5 +79,7 @@ public class ClientEventHandler {
 
     public static void register(){
         MinecraftForge.EVENT_BUS.register(new ClientEventHandler());
+        MinecraftForge.EVENT_BUS.register(new fr.ichigo556.lastday.client.SupernovaClientHandler());
+        MinecraftForge.EVENT_BUS.register(new fr.ichigo556.lastday.client.DimensionFadeHandler());
     }
 }

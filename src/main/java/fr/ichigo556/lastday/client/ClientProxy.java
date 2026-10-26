@@ -41,6 +41,12 @@ public class ClientProxy extends CommonProxy {
                 PacketPlayBossMusic.class,
                 4,
                 Side.CLIENT);
+
+        PacketHandler.INSTANCE.registerMessage(
+                ClientPacketSupernovaHandler.class,
+                PacketSupernova.class,
+                5,
+                Side.CLIENT);
     }
 
     @Override

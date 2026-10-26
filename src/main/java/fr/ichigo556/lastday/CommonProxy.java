@@ -34,7 +34,15 @@ public class CommonProxy {
                 PacketPlayBossMusic.class,
                 4,
                 Side.CLIENT);
+
+        PacketHandler.INSTANCE.registerMessage(
+                NoOpSupernovaHandler.class,
+                PacketSupernova.class,
+                5,
+                Side.CLIENT);
+
     }
+
 
     public void registerEntityRenders() {}
 }

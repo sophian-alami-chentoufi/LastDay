@@ -14,7 +14,7 @@ public class PacketStartTimeChangerHandler implements IMessageHandler<PacketStar
     @Override
     public IMessage onMessage(PacketStartTimeChanger message, MessageContext ctx) {
 
-        Minecraft.getMinecraft().addScheduledTask(TimeChangerAnimation::start);
+        Minecraft.getMinecraft().addScheduledTask(() -> TimeChangerAnimation.start(message.finale));
 
         return null;
     }

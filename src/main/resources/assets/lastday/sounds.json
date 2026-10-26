@@ -13,5 +13,11 @@
     "sounds": [
       { "name": "lastday:last_entity_theme", "stream": true }
     ]
+  },
+  "supernova": {
+    "category": "music",
+    "sounds": [
+      { "name": "lastday:supernova", "stream": true }
+    ]
   }
 }

@@ -57,6 +57,8 @@ public class LastEntity extends EntityLiving {
     private boolean dying = false;
     private boolean soundRallBackAttackPlayed = false;
 
+    private int chaosChatCooldown = 100;
+
     private final BossInfoServer bossInfo = new BossInfoServer(
             new TextComponentString(TextFormatting.DARK_RED + "Last Entity"),
             BossInfo.Color.RED,
@@ -182,6 +184,7 @@ public class LastEntity extends EntityLiving {
 
         if (dying)
             return; // plus aucune attaque, plus aucun mouvement de combat pendant la mort
+        tickChaosChat();
 
         recordPositions();
         processPendingRollbacks();
@@ -398,5 +401,24 @@ public class LastEntity extends EntityLiving {
         this.dying = true;
         this.telegraphTicksLeft = 0;
         this.waveShotsLeft = 0;
+    }
+
+    // Messages aléatoires : un délai irrégulier (1,5 à 10 s), parfois par rafales de 2 à 4
+    private void tickChaosChat() {
+
+        if (chaosChatCooldown-- > 0)
+            return;
+
+        chaosChatCooldown = 30 + this.rand.nextInt(170);
+
+        int burst = this.rand.nextInt(4) == 0 ? 2 + this.rand.nextInt(3) : 1;
+
+        for (EntityPlayer p : world.playerEntities) {
+            if (p.dimension != LastDay.DIM_ID)
+                continue;
+            for (int i = 0; i < burst; i++) {
+                p.sendMessage(new TextComponentString(LastDayText.bossChaos(this.rand)));
+            }
+        }
     }
 }
