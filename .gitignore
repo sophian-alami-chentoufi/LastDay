@@ -1,0 +1,12 @@
+# Gradle
+.gradle/
+
+# Fichiers générés par la compilation
+build/
+
+# IntelliJ IDEA
+.idea/
+
+# Fichiers système
+.DS_Store
+Thumbs.db

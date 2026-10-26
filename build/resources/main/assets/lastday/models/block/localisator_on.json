@@ -1,9 +1,0 @@
-{
-  "parent": "block/orientable",
-  "textures": {
-    "top": "lastday:blocks/localisator_top_bottom_back",
-    "front": "lastday:blocks/localisator_face_on",
-    "side": "lastday:blocks/localisator_left_right",
-    "bottom": "lastday:blocks/localisator_top_bottom_back"
-  }
-}
