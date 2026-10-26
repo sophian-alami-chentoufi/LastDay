@@ -2,8 +2,8 @@
   "parent": "lastday:lastday_root",
   "display": {
     "icon": { "item": "lastday:time_changer" },
-    "title": "6 Billion years later...",
-    "description": "Enter in LastDay dimension for the first time",
+    "title": "6 milliards d'années plus tard...",
+    "description": "Entrez dans la dimension de LastDay pour la première fois.",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": true,

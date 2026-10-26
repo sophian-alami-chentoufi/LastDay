@@ -24,8 +24,8 @@ public class ItemTimeSkipper extends Item {
     @Override
     public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
         super.addInformation(stack, worldIn, tooltip, flagIn);
-        tooltip.add(TextFormatting.GOLD + "A strange hourglass born of temporal manipulations...");
-        tooltip.add(TextFormatting.ITALIC + "Right-click in the LastDay to skip until the last minute of the world's existence");
+        tooltip.add(TextFormatting.GOLD + "Un étrange sablier né de manipulations temporelles...");
+        tooltip.add(TextFormatting.ITALIC + "Faites un clic droit dans la dimension Last Day pour avancer jusqu'à la dernière minute de son existence.");
     }
 
     @Override

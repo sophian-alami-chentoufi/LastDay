@@ -1,4 +1,4 @@
-    package fr.ichigo556.lastday;
+package fr.ichigo556.lastday;
 
 import net.minecraft.util.text.TextFormatting;
 import java.util.Random;
@@ -9,7 +9,7 @@ import net.minecraft.util.text.ITextComponent;
 
 public final class LastDayText {
 
-// ── Commandes ────────────────────────────────────────────────────────
+    // ── Commandes ────────────────────────────────────────────────────────
     public static String commandUsage() {
         return "Usage: /lastday <setLastDayTime|setLoop|supernova|getFinalStar>";
     }
@@ -39,27 +39,27 @@ public final class LastDayText {
         return "Unknown argument.";
     }
 
-    // ── Skip de la fin des temps ─────────────────────────────────────────
+    // ── Saut de la fin des temps ────────────────────────────────────────
     public static ITextComponent endSkipPrompt() {
 
-        ITextComponent yes = new TextComponentString("[Skip]");
+        ITextComponent yes = new TextComponentString("[Passer]");
         yes.getStyle()
                 .setColor(TextFormatting.GREEN)
                 .setBold(true)
                 .setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/lastdayskip yes"))
                 .setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
-                        new TextComponentString("Skip straight to the end of time")));
+                        new TextComponentString("Passer directement la mort de Terre")));
 
-        ITextComponent no = new TextComponentString("[Stay]");
+        ITextComponent no = new TextComponentString("[Rester]");
         no.getStyle()
                 .setColor(TextFormatting.RED)
                 .setBold(true)
                 .setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/lastdayskip no"))
                 .setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
-                        new TextComponentString("Live through the end of time")));
+                        new TextComponentString("Vivre jusqu'à la fin des temps")));
 
         ITextComponent line = new TextComponentString(
-                TextFormatting.GRAY + "You remember having seen this before. Do you want to skip it?");
+                TextFormatting.GRAY + "Vous avez le souvenir d'avoir déjà vécu ca... Voulez-vous passer la fin des temps ?");
         line.appendSibling(yes);
         line.appendText("  ");
         line.appendSibling(no);
@@ -67,34 +67,34 @@ public final class LastDayText {
     }
 
     public static String endSkipAccepted() {
-        return TextFormatting.GOLD + "Time collapses upon itself... the end is already here.";
+        return TextFormatting.GOLD + "Le temps s'effondre sur lui-même...";
     }
 
     public static String endSkipDeclined() {
-        return TextFormatting.GRAY + "You choose to witness the end.";
+        return TextFormatting.GRAY + "Vous choisissez d'assister à la fin.";
     }
 
     public static String endSkipNothing() {
-        return TextFormatting.RED + "There is nothing to skip right now.";
+        return TextFormatting.RED + "Il n'y a rien à passer pour le moment.";
     }
 
     // ── Easter egg : supernova ───────────────────────────────────────────
     public static String supernovaAfter() {
-        return TextFormatting.GRAY + "8 billion years later, beyond the edge of the solar system, the silence is absolute.";
+        return TextFormatting.GRAY + "8 milliards d'années plus tard, au-delà des confins du système solaire, le Soleil arrive a son terme...";
     }
 
     // ── Étoile finale (Easter egg) ───────────────────────────────────────
     public static String lastThingToSee() {
         return TextFormatting.GRAY + "" + TextFormatting.ITALIC
-                + "...but perhaps there is one last thing left to see...";
+                + "...mais il reste peut-être une dernière chose à voir...";
     }
 
     public static String somethingHappened() {
-        return TextFormatting.WHITE + "" + TextFormatting.ITALIC + "Something happened...";
+        return TextFormatting.WHITE + "" + TextFormatting.ITALIC + "Quelque chose s'est produit...";
     }
 
     public static String skippingDaysBlue(String days) {
-        return TextFormatting.BLUE + "Skipping " + days + " days...";
+        return TextFormatting.BLUE + days + " jours skip...";
     }
 
     public static String finalStarName() {
@@ -103,30 +103,30 @@ public final class LastDayText {
 
     public static String[] finalStarLore() {
         return new String[]{
-                TextFormatting.GRAY + "The last light of a dying sun.",
-                TextFormatting.DARK_GRAY + "Offer it to the Time Changer."
+                TextFormatting.GRAY + "La dernière lueur d'un soleil mourant.",
+                TextFormatting.DARK_GRAY + "Offrez-la au Compresseur Temporelle."
         };
     }
 
     // ── Messages chaotiques de Last Entity ───────────────────────────────
     private static final String[] BOSS_MESSAGES = {
-            "Again !",
-            "You should not be here...",
-            "I remember every one of you.",
-            "The researchers tried, but failed... You succeeded.",
-            "Time is not yours.",
-            "Going back is no longer possible",
-            "I should never have appeared; you provoked me.",
-            "...but it is merely an inevitable end",
-            "Do you hear the clocks?",
-            "It was never the first star, and it won’t be the last...",
-            "I was here before the stones.",
-            "Wait.",
-            "Run.",
-            "It watches. It has always watched.",
-            "Original phenomenon detected.",
-            "Stop. Stop. Stop. Stop.",
-            "You cannot kill what is not alive."
+            "Encore !",
+            "Vous ne devriez pas être ici...",
+            "Je me souviens de chacun d'entre vous.",
+            "Les chercheurs ont essayé, mais ont échoué... Vous avez réussi.",
+            "Le temps ne vous appartient pas.",
+            "Il n'est plus possible de revenir en arrière.",
+            "Je n'aurais jamais dû apparaître, vous m'avez provoqué.",
+            "...mais ce n'est qu'une fin inévitable",
+            "Entendez-vous les horloges ?",
+            "Ce n'était pas la première étoile, et ce ne sera pas la dernière...",
+            "J'étais là avant les pierres.",
+            "Attendez.",
+            "Courez.",
+            "Il observe. Il a toujours observé.",
+            "Phénomène originel détecté.",
+            "Arrêtez. Arrêtez. Arrêtez. Arrêtez.",
+            "Vous ne pouvez pas tuer ce qui n'est pas vivant."
     };
 
     private static final TextFormatting[] BOSS_COLORS = {
@@ -171,66 +171,61 @@ public final class LastDayText {
 
         return sb.toString();
     }
-    
-
-        private static final String[] textes = new String[]{
-                "...the flow of time has been manipulated...",
-                "Two Minutes Remaining...",
-                "Encounter : FAILURE",
-                "The phenomenon gives you a chance, try again the next day...",
-                "The last day has ended.",
-                "A strange silence reigns...",
-                "Observatory not generated.",
-                "No Eternal Place coordinates were found.",
-                "The Time Changer tried to activate but failed.",
-                "Time has come to an end.",
-                "The flow of time has stabilized.",
-                "The last cycle has not yet reached its end.",
-                "A new cycle has begun.",
-                "The flow of time cannot be altered here.",
-                "Time has already come to an end.",
-                "The end is already near.",
-                "The TRUE end incoming",
-                "Time suddenly rushes toward its inevitable end...",
-                "A strange force prevents you from interacting with the area...",
-                "Time returns to normal.",
-                "Time slows down...",
-                "Time accelerates...",
-                "Time freezes."
-        };
-
-        public static String getText(int num){
-            return textes[num];
-        }
 
 
-        public static String skippingDays(long days){
-            return "Skipping " + days + " days...";
-        }
+    private static final String[] textes = new String[]{
+            "...le cours du temps a été manipulé...",
+            "Deux minutes restantes...",
+            "Rencontre : ÉCHEC",
+            "Le phénomène vous accorde une chance, réessayez le lendemain...",
+            "Le dernier jour est terminé.",
+            "Un étrange silence règne...",
+            "L'observatoire n'a pas été généré.",
+            "Aucune coordonnée d'Eternal Place n'a été trouvée.",
+            "Le Compresseur Temporelle a tenté de s'activer, mais a échoué.",
+            "Le temps est arrivé à son terme.",
+            "Le cours du temps s'est stabilisé.",
+            "Le dernier cycle n'est pas encore arrivé à son terme.",
+            "Un nouveau cycle a commencé.",
+            "Le cours du temps ne peut pas être modifié ici.",
+            "Le temps est déjà arrivé à son terme.",
+            "La fin est déjà proche.",
+            "La VRAI fin approche.",
+            "Le temps se précipite soudainement vers sa fin inévitable...",
+            "Une force étrange vous empêche d'interagir avec cette zone...",
+            "Le temps revient a la normal.",
+            "Le temps ralentit...",
+            "Le temps s'accélère...",
+            "Le temps se fige."
+    };
 
-        public static String forgottenCoordinatesRecovered(int x, int z){
-
-            return TextFormatting.GRAY + "The Triggerer resonates...\n" +
-                    TextFormatting.DARK_PURPLE+ "Forgotten coordinates recovered:\n"+
-                    TextFormatting.GRAY + "  X: " +TextFormatting.GOLD + x +
-                    TextFormatting.GRAY + "  Y: " +TextFormatting.GOLD + "???" +
-                    TextFormatting.GRAY + "  Z: " +TextFormatting.GOLD + z;
-
-        }
-
-        public static String unknowCoordinatesRecovered(int x, int z){
-
-            return TextFormatting.DARK_AQUA + "Unknown coordinates detected:\n" +
-                    TextFormatting.GRAY + "  X: " + TextFormatting.GOLD + x +
-                    TextFormatting.GRAY + "  Y: " + TextFormatting.GOLD + "???" +
-                    TextFormatting.GRAY + "  Z: " + TextFormatting.GOLD + z;
-        }
-
-        public static String silentForever(){
-            return TextFormatting.DARK_RED +
-                    "Last Day has fallen silent forever.\n" +
-                    TextFormatting.GRAY +
-                    "No cycle remains to awaken.";
-        }
-
+    public static String getText(int num) {
+        return textes[num];
     }
+
+    public static String skippingDays(long days) {
+        return days + " jours skip...";
+    }
+
+    public static String forgottenCoordinatesRecovered(int x, int z) {
+        return TextFormatting.GRAY + "Le Déclencheur résonne...\n" +
+                TextFormatting.DARK_PURPLE + "Coordonnées oubliées détectées :\n" +
+                TextFormatting.GRAY + "  X : " + TextFormatting.GOLD + x +
+                TextFormatting.GRAY + "  Y : " + TextFormatting.GOLD + "???" +
+                TextFormatting.GRAY + "  Z : " + TextFormatting.GOLD + z;
+    }
+
+    public static String unknowCoordinatesRecovered(int x, int z) {
+        return TextFormatting.DARK_AQUA + "Coordonnées inconnues détectées :\n" +
+                TextFormatting.GRAY + "  X : " + TextFormatting.GOLD + x +
+                TextFormatting.GRAY + "  Y : " + TextFormatting.GOLD + "???" +
+                TextFormatting.GRAY + "  Z : " + TextFormatting.GOLD + z;
+    }
+
+    public static String silentForever() {
+        return TextFormatting.DARK_RED +
+                "LastDay est tombé dans un silence éternel.\n" +
+                TextFormatting.GRAY +
+                "Aucun cycle restant.";
+    }
+}

@@ -25,9 +25,9 @@ public class ItemSlowDownStone extends Item {
     @Override
     public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
         super.addInformation(stack, worldIn, tooltip, flagIn);
-        tooltip.add(TextFormatting.BLUE+"When you are patient...");
-        tooltip.add(TextFormatting.ITALIC + "Unlike the rushing of days, a growing plant embraced every single second.");
-        tooltip.add(TextFormatting.ITALIC + "The researchers turned this discovery into stone.");
+        tooltip.add(TextFormatting.BLUE + "Quand on sait faire preuve de patience...");
+        tooltip.add(TextFormatting.ITALIC + "Contrairement aux jours qui s'écoulaient à toute vitesse, une plante en croissance savourait chaque seconde.");
+        tooltip.add(TextFormatting.ITALIC + "Les chercheurs transformèrent cette découverte en pierre.");
     }
 
     @Override

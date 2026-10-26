@@ -26,8 +26,8 @@ public class ItemObservatoryTriggerer extends Item {
     @Override
     public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
         super.addInformation(stack, worldIn, tooltip, flagIn);
-        tooltip.add(TextFormatting.GOLD+"The only object that can locate the ancient observatory...");
-        tooltip.add(TextFormatting.ITALIC + "Right-click to get the exact position of the ancient observatory");
+        tooltip.add(TextFormatting.GOLD + "Le seul objet capable de localiser l'ancien observatoire...");
+        tooltip.add(TextFormatting.ITALIC + "Faites un clic droit pour obtenir les coordonnées exactes de l'ancien observatoire.");
     }
 
     /*

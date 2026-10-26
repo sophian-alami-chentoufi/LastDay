@@ -24,9 +24,9 @@ public class ItemTimeReseter extends Item {
     @Override
     public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
         super.addInformation(stack, worldIn, tooltip, flagIn);
-        tooltip.add(TextFormatting.GOLD + "The world will be able to reborn");
-        tooltip.add(TextFormatting.GOLD + "but... for how many times ?");
-        tooltip.add(TextFormatting.ITALIC + "Right-click on the Time Changer to go back one day");
+        tooltip.add(TextFormatting.GOLD + "Le monde pourra renaître...");
+        tooltip.add(TextFormatting.GOLD + "Mais... pour combien de fois ?");
+        tooltip.add(TextFormatting.ITALIC + "Faites un clic droit sur le Compresseur Temporelle pour revenir un jour en arrière.");
     }
 
     @Override

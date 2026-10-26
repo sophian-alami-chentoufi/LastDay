@@ -24,9 +24,9 @@ public class ItemAccelerationStone extends Item {
     @Override
     public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
         super.addInformation(stack, worldIn, tooltip, flagIn);
-        tooltip.add(TextFormatting.RED+"When the night was skipped...");
-        tooltip.add(TextFormatting.ITALIC + "One dawn arrived far too early.");
-        tooltip.add(TextFormatting.ITALIC + "Fascinated by this anomaly, the researchers forged a stone capable of preserving acceleration itself.");
+        tooltip.add(TextFormatting.RED + "Quand la nuit est skip...");
+        tooltip.add(TextFormatting.ITALIC + "Une aube arriva bien trop tôt.");
+        tooltip.add(TextFormatting.ITALIC + "Fascinés par cette anomalie, les chercheurs forgèrent une pierre capable de préserver l'accélération elle-même.");
     }
 
     @Override

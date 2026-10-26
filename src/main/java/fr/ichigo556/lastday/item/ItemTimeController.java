@@ -34,10 +34,10 @@ public class ItemTimeController extends Item {
     @Override
     public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
         super.addInformation(stack, worldIn, tooltip, flagIn);
-        tooltip.add(TextFormatting.GOLD + "A fragment of the entity that once ruled over time itself.");
-        tooltip.add(TextFormatting.ITALIC + "Stand still or walk: freeze time.");
-        tooltip.add(TextFormatting.ITALIC + "Run: accelerate time.");
-        tooltip.add(TextFormatting.ITALIC + "Sneak: slow down time.");
+        tooltip.add(TextFormatting.GOLD + "Un fragment de l'entité qui régnait autrefois sur le temps lui-même.");
+        tooltip.add(TextFormatting.ITALIC + "Restez immobile ou marcher : Fige le temps.");
+        tooltip.add(TextFormatting.ITALIC + "Courir : Accélère le temps.");
+        tooltip.add(TextFormatting.ITALIC + "S'accroupir : Ralentit le temps.");
     }
 
     @Override

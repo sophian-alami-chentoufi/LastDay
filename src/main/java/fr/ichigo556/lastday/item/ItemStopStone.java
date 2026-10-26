@@ -24,9 +24,9 @@ public class ItemStopStone extends Item {
     @Override
     public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
         super.addInformation(stack, worldIn, tooltip, flagIn);
-        tooltip.add(TextFormatting.WHITE+"When you die...");
-        tooltip.add(TextFormatting.ITALIC + "Every clock stops for the dead.");
-        tooltip.add(TextFormatting.ITALIC + "Obsessed with this phenomenon, the researchers preserved that frozen instant forever.");
+        tooltip.add(TextFormatting.WHITE + "Lorsque vous mourez...");
+        tooltip.add(TextFormatting.ITALIC + "Pour les morts, toutes les horloges s'arrêtent.");
+        tooltip.add(TextFormatting.ITALIC + "Obsédés par ce phénomène, les chercheurs préservèrent à jamais cet instant figé.");
     }
 
     @Override

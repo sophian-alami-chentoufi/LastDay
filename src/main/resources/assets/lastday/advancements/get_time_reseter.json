@@ -2,8 +2,8 @@
   "parent": "lastday:lastday_root",
   "display": {
     "icon": { "item": "lastday:time_reseter" },
-    "title": "Oh... Already seen ?",
-    "description": "Craft your first Time Resetter",
+    "title": "Oh... Déjà vu ?",
+    "description": "Créez votre premier Reinitialisateur Temporelle",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": true,

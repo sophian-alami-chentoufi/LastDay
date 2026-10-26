@@ -24,9 +24,9 @@ public class ItemSpaceStone extends Item {
     @Override
     public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
         super.addInformation(stack, worldIn, tooltip, flagIn);
-        tooltip.add(TextFormatting.DARK_PURPLE+"When you switch dimensions...");
-        tooltip.add(TextFormatting.ITALIC + "The researchers discovered that crossing worlds left subtle scars upon the flow of time itself.");
-        tooltip.add(TextFormatting.ITALIC + "This stone was forged from one.");
+        tooltip.add(TextFormatting.DARK_PURPLE + "Lorsque vous changez de dimension...");
+        tooltip.add(TextFormatting.ITALIC + "Les chercheurs découvrirent que le passage d'un monde à l'autre laissait de subtiles cicatrices dans le cours même du temps.");
+        tooltip.add(TextFormatting.ITALIC + "Cette pierre fut forgée à partir de l'une d'elles.");
     }
 
     @Override
